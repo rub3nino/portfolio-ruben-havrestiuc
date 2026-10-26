@@ -167,7 +167,7 @@
 
     <section id="skills">
       <p class="kicker">Technical skills</p>
-      <div class="skills" id="skills"></div>
+      <div class="skills" id="skills-grid"></div>
     </section>
 
     <section id="education">
@@ -274,7 +274,7 @@
     return '<article class="proj"><div class="pt"><span class="pic">'+ic(p.icon)+'</span><span class="pname">'+esc(p.name)+'</span><span class="tag">'+esc(p.tag)+'</span></div><p class="pd">'+esc(p.desc)+'</p><div class="stack">'+stack+'</div>'+link+'</article>';
   }).join("");
 
-  document.getElementById("skills").innerHTML = Object.keys(SKILLS).map(function(g){
+  document.getElementById("skills-grid").innerHTML = Object.keys(SKILLS).map(function(g){
     var items = SKILLS[g].map(function(s){return '<span class="st">'+esc(s)+'</span>';}).join("");
     return '<div class="g"><h3>'+esc(g)+'</h3><div class="row">'+items+'</div></div>';
   }).join("");
