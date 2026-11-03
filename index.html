@@ -171,16 +171,16 @@
       link:"https://quadra.co-sentinel.com", linkLabel:"quadra.co-sentinel.com", linkNote:"under a confidentiality agreement"
     },
     {
+      key:"cosentinel", icon:"shield", name:"Cosentinel", tag:"Security · open-source",
+      desc:"Open-source security tool that orchestrates nine scanners (Nmap, Nuclei, Lynis, OWASP ZAP, sqlmap…) into one prioritised verdict: an open port, a weak config and a known CVE become a single named risk. Runs on your laptop, connects over SSH to machines you own and keeps everything in a local SQLite file — nothing always-on, nothing exposed. Safe by construction: allowlist, intensity levels, and active profiles only behind explicit --confirm gates.",
+      stack:["Python","SQLite","SSH","Nmap · Nuclei · ZAP","Open-source"],
+      link:"https://rub3nino.github.io/Cosentinel-site/#start", linkLabel:"rub3nino.github.io/Cosentinel-site"
+    },
+    {
       key:"tiivo", icon:"doc", name:"Tiivo", tag:"B2B SaaS · co-founder",
       desc:"SaaS that tracks how a recipient interacts with a sales quote, so sellers see how clients engage with offers. Architecture and development mine; data encrypted with Google Cloud KMS; GDPR by design for professionals bound by confidentiality.",
       stack:["Angular","NestJS","PostgreSQL","Redis · BullMQ","Google Cloud KMS","Docker"],
       link:"https://tiivo.it", linkLabel:"tiivo.it"
-    },
-    {
-      key:"consentinel", icon:"shield", name:"ConSentinel", tag:"Security · pentest · co-founder",
-      desc:"Local LLM agent lab for automated penetration testing: autonomous multi-agent tooling (PentAGI) on models served with Ollama — no data leaves the machine. Agents test a replica of a project in an isolated virtual environment to find vulnerabilities before release. Strict scope: only my own or client-authorised environments.",
-      stack:["Parrot OS","Docker","Ollama","PentAGI","Python"],
-      link:null
     },
     {
       key:"bizzy", icon:"users", name:"BizzyQuadrigis", tag:"Recruitment CRM · lead dev",
@@ -342,7 +342,7 @@
     echo: function(arg){ out(line(esc(arg||""))); },
     pwd: function(){ out(line('<span class="muted">/home/ruben/portfolio</span>')); }
   };
-  var CMD_NAMES = Object.keys(COMMANDS).concat(["quadra","tiivo","consentinel","bizzy","frames","steelyes","ebenezer"]);
+  var CMD_NAMES = Object.keys(COMMANDS).concat(["quadra","cosentinel","tiivo","bizzy","frames","steelyes","ebenezer"]);
 
   function run(raw){
     var cmd = raw.trim();
