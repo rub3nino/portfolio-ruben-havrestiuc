@@ -49,7 +49,7 @@
   .btn.primary{background:var(--accent);color:#fff}
   .btn:hover{background:#eaf2fd} .btn.primary:hover{background:#0077ed}
   .btn:active{transform:scale(.97)}
-  @media (max-width:560px){ .bar{flex-wrap:wrap;gap:6px} .bar nav{margin-left:0;width:100%} .btn{min-height:44px} }
+  @media (max-width:560px){ .bar{flex-wrap:wrap;gap:6px} .bar nav{margin-left:0;width:100%} .btn{min-height:44px} .bar nav .btn{order:1} .bar nav .btn.primary,.bar nav .btn[download]{order:0} }
   .ic{width:1.05em;height:1.05em;vertical-align:-0.16em;flex:none}
   .window{width:100%;max-width:900px;background:var(--win);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:0 30px 60px -20px rgba(0,0,0,.22),0 12px 24px -16px rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column;min-height:560px;max-height:min(80vh,780px);max-height:min(80dvh,780px)}
   .titlebar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(180deg,#f6f6f8,#ececef);border-bottom:1px solid var(--line);user-select:none}
