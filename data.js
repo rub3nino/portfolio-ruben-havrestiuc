@@ -48,6 +48,16 @@ var PROJECTS = [
     links:[["https://quadra.co-sentinel.com","Product page"]]
   },
   {
+    key:"cosentinel", featured:true, icon:"shield", name:TOOL, tag:"Open-source security scanner orchestrator",
+    problem:"Nine security scanners give nine separate reports, and small companies cannot tell what matters.",
+    built:TOOL + " runs on your laptop and connects over SSH to machines you own. It drives nine scanners, including Nmap, Nuclei, Lynis, OWASP ZAP and sqlmap, and merges the results into one prioritised list of risks in a local SQLite file. Targets must be on an allowlist, and active tests run only behind an explicit --confirm flag.",
+    stack:["Python","SQLite","SSH"],
+    result:"Open source (MIT). 64 automated tests.", /* [REPO] pyproject.toml declares MIT; 64 test functions counted in tests/ on 10 Dec 2026 */
+    /* DA CONFERMARE: "used by SMEs": how many, with what permission? Until confirmed, do not claim it.
+       Update the repository link after the rename light-sentinel → ConSentinel. */
+    links:[["https://rub3nino.github.io/Cosentinel-site/","Website"],["https://github.com/rub3nino/light-sentinel","Repository"]]
+  },
+  {
     key:"frames", featured:true, icon:"camera", name:"Frames of Me", tag:"Find your photos from a selfie",
     problem:"After an event, nobody wants to scroll through thousands of photos to find the ones they appear in.",
     built:"Attendees give consent, take a selfie and receive a personal gallery by email. A Python service (InsightFace) computes 512-dimension face embeddings. PostgreSQL with pgvector and HNSW indexes searches them. Workers read a job queue stored in Postgres. The selfie file is deleted after the search, consent can be withdrawn and retention runs automatically.",
@@ -58,14 +68,16 @@ var PROJECTS = [
     links:[["https://github.com/rub3nino/Frames-of-Me","Repository"]]
   },
   {
-    key:"cosentinel", featured:true, icon:"shield", name:TOOL, tag:"Open-source security scanner orchestrator",
-    problem:"Nine security scanners give nine separate reports, and small companies cannot tell what matters.",
-    built:TOOL + " runs on your laptop and connects over SSH to machines you own. It drives nine scanners, including Nmap, Nuclei, Lynis, OWASP ZAP and sqlmap, and merges the results into one prioritised list of risks in a local SQLite file. Targets must be on an allowlist, and active tests run only behind an explicit --confirm flag.",
-    stack:["Python","SQLite","SSH"],
-    result:"Open source (MIT). 64 automated tests.", /* [REPO] pyproject.toml declares MIT; 64 test functions counted in tests/ on 10 Dec 2026 */
-    /* DA CONFERMARE: "used by SMEs": how many, with what permission? Until confirmed, do not claim it.
-       Update the repository link after the rename light-sentinel → ConSentinel. */
-    links:[["https://rub3nino.github.io/Cosentinel-site/","Website"],["https://github.com/rub3nino/light-sentinel","Repository"]]
+    key:"steelyes", icon:"cube", name:"SteelYes", tag:"3D configurator for a UK manufacturer",
+    desc:"Real-time 3D gate configurator with an admin panel, for a UK manufacturer. Files are stored on AWS S3.", /* [CV] [SITO] */
+    stack:["Next.js","Three.js","Supabase","AWS S3"],
+    links:[["https://www.steelyes.co.uk/configurator","steelyes.co.uk"]]
+  },
+  {
+    key:"restart", icon:"tent", name:"Tabăra Restart", tag:"Non-profit",
+    desc:"Website, registrations, deposits, automated emails and organiser panel for a youth camp.", /* [SITO]. DA CONFERMARE: "~150 participants" from the GitHub profile README */
+    stack:["Node.js","Rust","SQLite"],
+    links:[["https://tabararestart.it","tabararestart.it"]]
   },
   {
     key:"bizzy", featured:true, icon:"users", name:"Bizzy Quadrigis", tag:"Recruitment website and internal CRM · Milan, hybrid · Dec 2025 – Apr 2026",
@@ -88,29 +100,10 @@ var PROJECTS = [
     links:[["https://github.com/rub3nino/iscrizioni","iscrizioni"],["https://github.com/rub3nino/Muster","Muster"]]
   },
   {
-    key:"decision", icon:"branch", name:"Decision Brain", tag:"Hackathon project · Turin, 2026",
-    desc:"A rule engine that records the source and validity window of every rule, keeps superseded versions visible and flags contradictions for a human. Working prototype on synthetic insurance-claim data. MIT licence.", /* [SITO] [REPO] */
-    stack:["Node.js","Zen rules","Angular"],
-    /* Repository name is KVA-HACKATHON today; update the link after the rename to decision-brain. */
-    links:[["https://github.com/rub3nino/KVA-HACKATHON","Repository"]]
-  },
-  {
     key:"nonnina", icon:"phone", name:"Nonnina", tag:"Voice companion · 2nd place, Stuttgart",
     desc:"A voice companion for older people living alone: one button to talk, and the family is told what is needed. Built at the Cursor × Sandbox Founders Hackathon in Stuttgart (2nd place) and tested with a couple of families between Romania and Italy.", /* [SITO]; proof: LinkedIn post below */
     stack:["Next.js","ElevenLabs","Supabase","Twilio"],
     links:[["https://www.nonnina.eu","nonnina.eu"],["https://github.com/nonnina-eu/nonnina","Repository"],[NONNINA_PROOF,"Proof of the 2nd place"]]
-  },
-  {
-    key:"steelyes", icon:"cube", name:"SteelYes", tag:"3D configurator for a UK manufacturer",
-    desc:"Real-time 3D gate configurator with an admin panel, for a UK manufacturer. Files are stored on AWS S3.", /* [CV] [SITO] */
-    stack:["Next.js","Three.js","Supabase","AWS S3"],
-    links:[["https://www.steelyes.co.uk/configurator","steelyes.co.uk"]]
-  },
-  {
-    key:"restart", icon:"tent", name:"Tabăra Restart", tag:"Non-profit",
-    desc:"Website, registrations, deposits, automated emails and organiser panel for a youth camp.", /* [SITO]. DA CONFERMARE: "~150 participants" from the GitHub profile README */
-    stack:["Node.js","Rust","SQLite"],
-    links:[["https://tabararestart.it","tabararestart.it"]]
   },
   {
     key:"ebenezer", icon:"music", name:"DaCor and Orchestra (Ebenezer)", tag:"Lead developer in a team of 5",
@@ -155,7 +148,7 @@ var AI_WAYS = [
 /* [event, result, optional proof link] */
 var HACKATHONS = [
   ["Cursor × Sandbox Founders Hackathon, Stuttgart, 2026", "2nd place with Nonnina", [NONNINA_PROOF, "LinkedIn post"]], /* [SITO] + proof */
-  ["KVA “AI brain for industry” Hackathon, Turin, 2026", "built Decision Brain"], /* [SITO] [REPO] */
+  ["KVA “AI brain for industry” Hackathon, Turin, 2026", "rule engine prototype for industrial decisions"], /* [SITO]; the project itself is not shown on the site (Ruben, 10 Dec 2026) */
   ["AI for Security – RedCarbon Hackathon, OGR Torino, 2026", "AI-based security tools, international teams"], /* [CV] */
   ["MeetHack, 2025", "ethical hacking and CTF"] /* [CV] */
   /* DA CONFERMARE: Yellow Tech AI Hackathon: year and result. Omitted until Ruben provides them. */

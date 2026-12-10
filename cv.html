@@ -203,16 +203,6 @@
         </dl>
         <div class="pl"><a href="https://quadra.co-sentinel.com" target="_blank" rel="noopener">Product page <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><span class="note">Source code is private, under NDA.</span></div>
       </article>
-      <article class="proj" id="p-frames">
-        <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2 2 0 0 1 5 6.5h1.6l1.1-1.5a1 1 0 0 1 .8-.4h5a1 1 0 0 1 .8.4l1.1 1.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.4" r="3.1"/></svg></span><h3>Frames of Me</h3><span class="tag">Find your photos from a selfie</span></div>
-        <dl>
-          <dt>Problem</dt><dd>After an event, nobody wants to scroll through thousands of photos to find the ones they appear in.</dd>
-          <dt>What I built</dt><dd>Attendees give consent, take a selfie and receive a personal gallery by email. A Python service (InsightFace) computes 512-dimension face embeddings. PostgreSQL with pgvector and HNSW indexes searches them. Workers read a job queue stored in Postgres. The selfie file is deleted after the search, consent can be withdrawn and retention runs automatically.</dd>
-          <dt>Stack</dt><dd>Python · InsightFace · PostgreSQL · pgvector (HNSW) · Hono · Angular · Docker · Coolify</dd>
-          <dt>Result</dt><dd>Measured: about 12,700 photos per hour indexed with 4 workers (test photos without faces, on a laptop). The design target is 150,000 photos and 6,000 attendees per event; it is not verified yet.</dd>
-        </dl>
-        <div class="pl"><a href="https://github.com/rub3nino/Frames-of-Me" target="_blank" rel="noopener">Repository <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
-      </article>
       <article class="proj" id="p-cosentinel">
         <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>ConSentinel</h3><span class="tag">Open-source security scanner orchestrator</span></div>
         <dl>
@@ -222,6 +212,16 @@
           <dt>Result</dt><dd>Open source (MIT). 64 automated tests.</dd>
         </dl>
         <div class="pl"><a href="https://rub3nino.github.io/Cosentinel-site/" target="_blank" rel="noopener">Website <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><a href="https://github.com/rub3nino/light-sentinel" target="_blank" rel="noopener">Repository <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="proj" id="p-frames">
+        <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2 2 0 0 1 5 6.5h1.6l1.1-1.5a1 1 0 0 1 .8-.4h5a1 1 0 0 1 .8.4l1.1 1.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.4" r="3.1"/></svg></span><h3>Frames of Me</h3><span class="tag">Find your photos from a selfie</span></div>
+        <dl>
+          <dt>Problem</dt><dd>After an event, nobody wants to scroll through thousands of photos to find the ones they appear in.</dd>
+          <dt>What I built</dt><dd>Attendees give consent, take a selfie and receive a personal gallery by email. A Python service (InsightFace) computes 512-dimension face embeddings. PostgreSQL with pgvector and HNSW indexes searches them. Workers read a job queue stored in Postgres. The selfie file is deleted after the search, consent can be withdrawn and retention runs automatically.</dd>
+          <dt>Stack</dt><dd>Python · InsightFace · PostgreSQL · pgvector (HNSW) · Hono · Angular · Docker · Coolify</dd>
+          <dt>Result</dt><dd>Measured: about 12,700 photos per hour indexed with 4 workers (test photos without faces, on a laptop). The design target is 150,000 photos and 6,000 attendees per event; it is not verified yet.</dd>
+        </dl>
+        <div class="pl"><a href="https://github.com/rub3nino/Frames-of-Me" target="_blank" rel="noopener">Repository <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
       </article>
       <article class="proj" id="p-bizzy">
         <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.1"/><path d="M3.7 20a5.3 5.3 0 0 1 10.6 0"/><path d="M16 5.2a3.1 3.1 0 0 1 0 5.6"/><path d="M18.3 20a5.3 5.3 0 0 0-2.6-4.6"/></svg></span><h3>Bizzy Quadrigis</h3><span class="tag">Recruitment website and internal CRM · Milan, hybrid · Dec 2025 – Apr 2026</span></div>
@@ -236,6 +236,18 @@
       </div>
       <h2 class="sub" id="more-projects">More projects</h2>
       <div class="pgrid">
+      <article class="proj" id="p-steelyes">
+        <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 4.5v9l-8 4.5-8-4.5v-9z"/><path d="M4 7l8 4.5 8-4.5"/><path d="M12 11.5V21"/></svg></span><h3>SteelYes</h3><span class="tag">3D configurator for a UK manufacturer</span></div>
+        <p class="pd">Real-time 3D gate configurator with an admin panel, for a UK manufacturer. Files are stored on AWS S3.</p>
+        <ul class="stack" aria-label="Stack"><li class="st">Next.js</li><li class="st">Three.js</li><li class="st">Supabase</li><li class="st">AWS S3</li></ul>
+        <div class="pl"><a href="https://www.steelyes.co.uk/configurator" target="_blank" rel="noopener">steelyes.co.uk <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
+      </article>
+      <article class="proj" id="p-restart">
+        <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20L12 4l9 16z"/><path d="M12 13l-4 7M12 13l4 7"/></svg></span><h3>Tabăra Restart</h3><span class="tag">Non-profit</span></div>
+        <p class="pd">Website, registrations, deposits, automated emails and organiser panel for a youth camp.</p>
+        <ul class="stack" aria-label="Stack"><li class="st">Node.js</li><li class="st">Rust</li><li class="st">SQLite</li></ul>
+        <div class="pl"><a href="https://tabararestart.it" target="_blank" rel="noopener">tabararestart.it <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
+      </article>
       <article class="proj" id="p-tiivo">
         <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span><h3>Tiivo</h3><span class="tag">Completed project · shipped · Co-founder, 2025 – October 2026</span></div>
         <p class="pd">I co-founded and shipped Tiivo, a SaaS that shows how a client reads a commercial proposal and writes the call script. It is built for professionals with confidentiality duties: data is encrypted with Google Cloud KMS and handled under GDPR.</p>
@@ -248,29 +260,11 @@
         <ul class="stack" aria-label="Stack"><li class="st">Rust</li><li class="st">SQLite</li><li class="st">Axum</li><li class="st">Docker</li></ul>
         <div class="pl"><a href="https://github.com/rub3nino/iscrizioni" target="_blank" rel="noopener">iscrizioni <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><a href="https://github.com/rub3nino/Muster" target="_blank" rel="noopener">Muster <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
       </article>
-      <article class="proj" id="p-decision">
-        <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 10.2c0 4.3-6 3.8-11 5.8"/></svg></span><h3>Decision Brain</h3><span class="tag">Hackathon project · Turin, 2026</span></div>
-        <p class="pd">A rule engine that records the source and validity window of every rule, keeps superseded versions visible and flags contradictions for a human. Working prototype on synthetic insurance-claim data. MIT licence.</p>
-        <ul class="stack" aria-label="Stack"><li class="st">Node.js</li><li class="st">Zen rules</li><li class="st">Angular</li></ul>
-        <div class="pl"><a href="https://github.com/rub3nino/KVA-HACKATHON" target="_blank" rel="noopener">Repository <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
-      </article>
       <article class="proj" id="p-nonnina">
         <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.7l2 .3c.6.1 1.1.5 1.2 1.1l.5 2.1c.1.5-.1 1.1-.6 1.4L8 10a12 12 0 0 0 6 6l1.4-1.6c.3-.4.9-.6 1.4-.5l2.1.5c.6.1 1 .6 1.1 1.2l.3 2c.1.9-.6 1.8-1.6 1.8A15.5 15.5 0 0 1 4.7 5.3c0-1 .8-1.7 1.8-1.6z"/></svg></span><h3>Nonnina</h3><span class="tag">Voice companion · 2nd place, Stuttgart</span></div>
         <p class="pd">A voice companion for older people living alone: one button to talk, and the family is told what is needed. Built at the Cursor × Sandbox Founders Hackathon in Stuttgart (2nd place) and tested with a couple of families between Romania and Italy.</p>
         <ul class="stack" aria-label="Stack"><li class="st">Next.js</li><li class="st">ElevenLabs</li><li class="st">Supabase</li><li class="st">Twilio</li></ul>
         <div class="pl"><a href="https://www.nonnina.eu" target="_blank" rel="noopener">nonnina.eu <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><a href="https://github.com/nonnina-eu/nonnina" target="_blank" rel="noopener">Repository <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7525231370324074497/" target="_blank" rel="noopener">Proof of the 2nd place <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
-      </article>
-      <article class="proj" id="p-steelyes">
-        <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 4.5v9l-8 4.5-8-4.5v-9z"/><path d="M4 7l8 4.5 8-4.5"/><path d="M12 11.5V21"/></svg></span><h3>SteelYes</h3><span class="tag">3D configurator for a UK manufacturer</span></div>
-        <p class="pd">Real-time 3D gate configurator with an admin panel, for a UK manufacturer. Files are stored on AWS S3.</p>
-        <ul class="stack" aria-label="Stack"><li class="st">Next.js</li><li class="st">Three.js</li><li class="st">Supabase</li><li class="st">AWS S3</li></ul>
-        <div class="pl"><a href="https://www.steelyes.co.uk/configurator" target="_blank" rel="noopener">steelyes.co.uk <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
-      </article>
-      <article class="proj" id="p-restart">
-        <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20L12 4l9 16z"/><path d="M12 13l-4 7M12 13l4 7"/></svg></span><h3>Tabăra Restart</h3><span class="tag">Non-profit</span></div>
-        <p class="pd">Website, registrations, deposits, automated emails and organiser panel for a youth camp.</p>
-        <ul class="stack" aria-label="Stack"><li class="st">Node.js</li><li class="st">Rust</li><li class="st">SQLite</li></ul>
-        <div class="pl"><a href="https://tabararestart.it" target="_blank" rel="noopener">tabararestart.it <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
       </article>
       <article class="proj" id="p-ebenezer">
         <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.4" cy="18" r="2.4"/><circle cx="16.4" cy="16" r="2.4"/></svg></span><h3>DaCor and Orchestra (Ebenezer)</h3><span class="tag">Lead developer in a team of 5</span></div>
@@ -343,7 +337,7 @@
       <h2>Hackathons &amp; awards</h2>
       <ul class="hl">
         <li><b>Cursor × Sandbox Founders Hackathon, Stuttgart, 2026</b> — 2nd place with Nonnina · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7525231370324074497/" target="_blank" rel="noopener">LinkedIn post <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></li>
-        <li><b>KVA “AI brain for industry” Hackathon, Turin, 2026</b> — built Decision Brain</li>
+        <li><b>KVA “AI brain for industry” Hackathon, Turin, 2026</b> — rule engine prototype for industrial decisions</li>
         <li><b>AI for Security – RedCarbon Hackathon, OGR Torino, 2026</b> — AI-based security tools, international teams</li>
         <li><b>MeetHack, 2025</b> — ethical hacking and CTF</li>
       </ul>
