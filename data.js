@@ -5,9 +5,10 @@ var SUBTITLE = "I turn sensitive documents into data you can trust, with GDPR bu
 var CV_PDF = "cv/Ruben_Havrestiuc_CV_EN.pdf";
 
 var HIGHLIGHTS = [
-  "My own AI agents running on a physical server, talking to each other",
+  "Rebuilt Baker Tilly's on-prem server, which now runs several of the firm's projects",
+  "QuadraJet, my audit tool, in production at Baker Tilly: client data is anonymised before a local model sees it",
+  "My own servers, including one where my AI agents work with free rein on isolated instances",
   "2nd place at the Cursor × Sandbox Founders Hackathon, Stuttgart (Nonnina)",
-  "QuadraJet, my audit tool, in production at Baker Tilly",
   "ConSentinel, my open-source security tool, live and used by SMEs"
 ];
 
@@ -44,9 +45,9 @@ var PROJECTS = [
   {
     key:"quadra", featured:true, icon:"search", name:"QuadraJet", tag:"private, under NDA",
     problem:"Auditors can only sample a general ledger by hand, and the data is too sensitive to leave the firm.",
-    desc:"Reads the full ledger, runs 15 journal-entry tests (ISA Italia 240) and prepares the working paper. Models run locally.",
-    stack:["Python","FastAPI","PostgreSQL","Ollama","React","Docker"],
-    role:"Built end to end, including its production server and security.",
+    desc:"Reads the full ledger, runs 15 journal-entry tests (ISA Italia 240) and prepares the working paper. Client data is anonymised before it reaches the model. The model runs locally, and a small RAG layer gives it the context it needs to understand the ledger. Nothing leaves the firm's server.",
+    stack:["Python","FastAPI","PostgreSQL","Ollama","RAG","React","Docker"],
+    role:"Built end to end, including the server it runs on and its security.",
     status:"In production. Users: [DA CONFERMARE] · offices: [DA CONFERMARE] · time saved: [DA CONFERMARE].",
     links:[["https://quadra.co-sentinel.com","quadra.co-sentinel.com"]], repo:"private, under NDA"
   },
@@ -91,9 +92,16 @@ var PROJECTS = [
   }
 ];
 
+/* servers and labs I built and run: shown as "Infrastructure I run" (CV) and `infra` (terminal) */
+var INFRA = [
+  ["My own server","I built a physical server of my own and run it myself. My main projects live on it."],
+  ["Baker Tilly's server, rebuilt","Having built my own, I got the chance to rebuild the firm's on-prem server. Several of Baker Tilly's internal projects run on it today, QuadraJet included, with hardening and monitoring (Wazuh, Grafana, Loki)."],
+  ["A server where my agents live","Separate machines where my AI agents, running on the Claude API, have free rein. They talk to each other and reach isolated instances over SSH, so they can build and test without touching anything that matters."],
+  ["An offline security lab","Open-weight models (Qwen, 27B, quantised) run locally through Ollama and drive penetration-testing agents such as PentAGI. Targets, findings and prompts stay in the lab."]
+];
+
 var AI_WAYS = [
-  ["I set up my own AI agents","Some of them live on a physical server of mine, running on the Claude API. They talk to each other and have SSH access, so they can work and try things out on separate instances."],
-  ["The data decides where the model runs","Sensitive documents stay on local models (Ollama) on servers I set up. Nothing leaves the building."],
+  ["The data decides where the model runs","Client data is anonymised first and stays on local models (Ollama) on servers I set up; a small RAG layer gives the model the context it needs. Nothing leaves the building."],
   ["The model proposes, code decides","Where a mistake costs money, deterministic code validates and a person signs."],
   ["Sometimes the right interface is a voice","In Nonnina an older person presses one button and talks. No menus, no apps."],
   ["Agents as teammates","Claude and Cursor every day, with tools, RAG and checks around them."]
@@ -106,8 +114,8 @@ var NOTES = [
 var EXPERIENCE = [
   {role:"Developer", org:"Baker Tilly Revisa S.p.A.", when:"Sep 2026 – present", bullets:[
     "Automate the firm's repetitive work, so auditors can focus where human judgement is needed.",
-    "Built and run QuadraJet, including its hardened production server.",
-    "Set up a private, on-prem AI server: prompts and documents never leave the building.",
+    "Rebuilt the firm's on-prem server, which now runs several of its internal projects.",
+    "Built and run QuadraJet: client data is anonymised before a local model sees it, and a small RAG layer gives the model its context.",
     "Monitoring and security events with Wazuh, Grafana and Loki."]},
   {role:"In parallel with development", org:"IT Audit & Penetration Testing", when:"ongoing", bullets:[
     "Assessment of servers, networks and applications, vulnerability findings and remediation."]},
@@ -125,9 +133,10 @@ var HACKATHONS = [
 ];
 
 var SKILLS = {
-  "Data & Pipelines":["Python","SQL","PostgreSQL","pgvector / vector databases","ETL","Docker","monitoring (Wazuh, Grafana, Loki)","BigQuery (learning)","dbt (learning)","OCR (learning)"],
-  "Security & Privacy":["GDPR","encryption / KMS","OWASP","penetration testing","IT audit","server and network hardening","VLAN segmentation"],
-  "AI":["Claude","Cursor","local models (Ollama)","self-hosted multi-agent setup (Claude API, SSH)","voice agents (ElevenLabs)","RAG and tool calling"],
+  "Data & Pipelines":["Python","SQL","PostgreSQL","pgvector / vector databases","ETL","data anonymisation","Docker","monitoring (Grafana, Loki)","BigQuery (learning)","dbt (learning)","OCR (learning)"],
+  "Security & Privacy":["GDPR","encryption / KMS","OWASP","penetration testing","IT audit","PentAGI with local models","Wazuh"],
+  "Infrastructure":["self-built physical servers","on-prem server rebuild (Baker Tilly)","Linux","SSH","server and network hardening","VLAN segmentation"],
+  "AI":["Claude","Cursor","local open-weight models (Ollama, Qwen)","RAG and tool calling","self-hosted multi-agent setup (Claude API, SSH)","voice agents (ElevenLabs)"],
   "Software":["TypeScript","Rust","Node.js","React","Next.js","Angular","SQLite","REST APIs","AWS S3"]
 };
 
