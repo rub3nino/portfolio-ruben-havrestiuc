@@ -5,12 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#f5f5f7">
 <meta name="color-scheme" content="light">
-<title>Ruben Havrestiuc — Full-Stack Engineer · AI & Security</title>
-<meta name="description" content="Portfolio of Ruben Havrestiuc, Full-Stack Engineer · AI Automation & Security. An interactive terminal to explore the projects: QuadraJet, Cosentinel, Nonnina, Tiivo, Frames of Me, Tabăra Restart and more.">
+<title>Ruben Havrestiuc — Software / Data Engineer</title>
+<meta name="description" content="Data pipelines, vector search and privacy-first AI for sensitive data, with GDPR built in. Projects, experience and CV of Ruben Havrestiuc, Turin.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ruben Havrestiuc — Software / Data Engineer">
+<meta property="og:description" content="Data pipelines, vector search and privacy-first AI for sensitive data, with GDPR built in. Projects, experience and CV of Ruben Havrestiuc, Turin.">
+<meta property="og:url" content="https://rub3nino.github.io/portfolio-ruben-havrestiuc/">
+<meta property="og:image" content="https://rub3nino.github.io/portfolio-ruben-havrestiuc/og.png">
+<meta property="og:image:alt" content="Ruben Havrestiuc, Software and Data Engineer: data pipelines, vector search, privacy-first AI">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
-    --bg:#f5f5f7;--win:#ffffff;--bar:#ececef;--ink:#1d1d1f;--muted:#6e6e73;--faint:#8e8e93;
-    --line:#e3e3e6;--accent:#0071e3;--accent-ink:#0a84ff;--green:#30a46c;--pink:#d6336c;--prompt:#30a46c;
+    --bg:#f5f5f7;--win:#ffffff;--bar:#ececef;--ink:#1d1d1f;--muted:#6e6e73;--faint:#6e6e73;
+    --line:#e3e3e6;--accent:#0071e3;--accent-ink:#0066cc;--green:#18794e;--pink:#d6336c;--prompt:#18794e;
     --radius:16px;
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",monospace;
     --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
@@ -25,6 +32,8 @@
     color:var(--ink);min-height:100%;display:flex;flex-direction:column;align-items:center;
     padding:calc(28px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
+  mark.pii{background:var(--ink);color:#fff;border-radius:5px;padding:1px 6px;font-size:11px}
+  mark.pii.bad{background:#8a4b00}
   .ic{width:1.05em;height:1.05em;vertical-align:-0.16em;flex:none}
   .hr-strip{
     width:100%;max-width:900px;display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:11px 18px;
@@ -104,7 +113,8 @@
     <span id="hr-ic"></span>
     <span><b>HR or recruiter?</b> Not comfortable with a terminal? No problem.</span>
     <span class="spacer"></span>
-    <a class="btn" href="cv.html">Open the CV →</a>
+    <a class="btn" href="cv.html">Open CV</a>
+    <a class="btn" href="cv/Ruben_Havrestiuc_CV_EN.pdf" download>Download CV (PDF)</a>
   </div>
 
   <main class="window" id="win">
@@ -123,6 +133,7 @@
   <div class="foot">Built with HTML, CSS & JS · zero dependencies · <a class="link" href="cv.html">CV version</a></div>
 
 <script src="data.js"></script>
+<script src="redact.js"></script>
 <script>
 (function(){
   "use strict";
@@ -140,6 +151,7 @@
     phone:'<path d="M6.5 3.7l2 .3c.6.1 1.1.5 1.2 1.1l.5 2.1c.1.5-.1 1.1-.6 1.4L8 10a12 12 0 0 0 6 6l1.4-1.6c.3-.4.9-.6 1.4-.5l2.1.5c.6.1 1 .6 1.1 1.2l.3 2c.1.9-.6 1.8-1.6 1.8A15.5 15.5 0 0 1 4.7 5.3c0-1 .8-1.7 1.8-1.6z"/>',
     pin:'<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
     terminal:'<rect x="3" y="4" width="18" height="16" rx="2.4"/><path d="M7 9l3 3-3 3"/><path d="M13 15h4"/>',
+    branch:'<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 10.2c0 4.3-6 3.8-11 5.8"/>',
     tent:'<path d="M3 20L12 4l9 16z"/><path d="M12 13l-4 7M12 13l4 7"/>',
     link:'<path d="M7 17L17 7"/><path d="M8 7h9v9"/>'
   };
@@ -155,14 +167,13 @@
 
   var LINKEDIN = "https://www.linkedin.com/in/ruben-havrestiuc-87592626b/";
   var EMAIL    = "havrestiucruben@gmail.com";
-  var PHONE    = "+39 333 110 8105";
   var GITHUB   = "https://github.com/rub3nino";
   document.getElementById("chip-in").href = LINKEDIN;
 
   var ME = {
     name:"Ruben Havrestiuc",
     role:ROLE,
-    tagline:"I take a business requirement, turn it into a concrete product, ship it and keep it running in production. Co-founder of a B2B SaaS (Tiivo) and of a software house (YNot Studio), with hands-on IT audit and penetration testing."
+    tagline:SUBTITLE
   };
 
   var screen = document.getElementById("screen");
@@ -183,18 +194,17 @@
       + '</div></div>'
       + '<div class="grid">'
       +   kv("Location","Turin · studies in Milan")
-      +   kv("Role","Dev @ Baker Tilly · co-founder YNot Studio & Tiivo")
-      +   kv("Security","IT audit · penetration testing")
+      +   kv("Now","Developer @ Baker Tilly · co-founder Otto Studio")
+      +   kv("Building","Legal Document Pipeline (in progress)")
+      +   kv("Data","Python · SQL · PostgreSQL · pgvector · ETL")
+      +   kv("Code","TypeScript · Rust · Node.js · React")
+      +   kv("Ops","Docker · Wazuh · Grafana · Loki")
+      +   kv("Security","IT audit · penetration testing · GDPR")
       +   kv("Award","2nd place, Cursor × Sandbox Hackathon Stuttgart")
-      +   kv("Studies","Cybersecurity & AI — University of Milan")
-      +   kv("Stack","TypeScript · Python · Node · React · PostgreSQL")
-      +   kv("AI","Claude · Cursor · local models")
-      +   kv("Infra","self-built home server + company server")
-      +   kv("Live","QuadraJet · Cosentinel · Nonnina · Tiivo")
       + '</div>'
       + '<div class="row muted" style="margin-top:12px">'+esc(ME.tagline)+'</div>'
       + '<div class="row faint" style="margin-top:12px">Type <span class="accent b">help</span> to see the commands, or click a shortcut:</div>'
-      + quickRow(["projects","experience","hackathons","skills","contact","cv"]);
+      + quickRow(["projects","redact","ai","experience","skills","contact","cv"]);
     out(h);
   }
   function kv(k,v){ return '<div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div>'; }
@@ -204,7 +214,8 @@
     var rows = [
       ["help","Show this list"],["about","Who I am"],
       ["projects","All projects (with links and stack)"],["open &lt;name&gt;","Open a project (e.g. open quadra)"],
-      ["skills","Technical skills"],["experience","Experience"],["hackathons","Hackathons and awards"],["contact","Get in touch"],
+      ["skills","Technical skills"],["experience","Experience"],["hackathons","Hackathons and awards"],
+      ["redact &lt;text&gt;","Anonymise Italian personal data (demo)"],["ai","How I use AI"],["notes","Short articles"],["contact","Get in touch"],
       ["cv","Open the CV (Apple-style, for HR)"],["github / linkedin","Open the profiles"],
       ["ls","List the projects"],["clear","Clear the terminal"]
     ];
@@ -218,17 +229,19 @@
     out(''
       + '<div class="row"><span class="b">'+esc(ME.name)+'</span> — '+esc(ME.role)+'</div>'
       + '<div class="row" style="margin-top:8px">'+esc(ME.tagline)+'</div>'
-      + '<div class="row muted" style="margin-top:8px">I work directly with clients: I co-founded YNot Studio (a software house for SMEs and startups) and Tiivo (a B2B SaaS). At Baker Tilly I built QuadraJet end to end — an audit tool used by ~150 people across 30 offices — plus the server it runs on and a private AI server for the office. In parallel I do IT audit and penetration testing.</div>'
-      + '<div class="row muted" style="margin-top:8px">Hands-on with AI — Claude, Cursor and local models (Ollama, multi-agent tooling) — alongside TypeScript/Node.js, PostgreSQL and REST APIs. Security and GDPR as defaults, not afterthoughts. Native Italian and Romanian, English B2. Studying Cybersecurity and AI at the University of Milan.</div>'
+      + '<div class="row muted" style="margin-top:8px">I run what I build: architecture, code, server, monitoring and security. At Baker Tilly I built QuadraJet and a private AI server; with Otto Studio I build for SMEs; in parallel I do IT audit and penetration testing. Studying Cybersecurity and AI at the University of Milan.</div>'
+      + '<div class="row muted" style="margin-top:8px">'+esc(LANGUAGES)+'</div>'
       + quickRow(["projects","experience","skills","contact"]));
   }
 
   function cardHTML(p){
     var stack = p.stack.map(function(s){ return '<span class="st">'+esc(s)+'</span>'; }).join("");
-    var linkHTML = p.links.length
-      ? '<div class="plink">'+p.links.map(function(l){ return '<a class="link" href="'+esc(l[0])+'" target="_blank" rel="noopener">'+esc(l[1])+' '+ic("link")+'</a>'; }).join(" · ")+(p.note?' <span class="faint">· '+esc(p.note)+'</span>':'')+'</div>'
-      : '';
-    return '<div class="card"><div class="h"><span class="pic">'+ic(p.icon)+'</span><span class="pname">'+esc(p.name)+'</span><span class="tag">'+esc(p.tag)+'</span></div><div class="pdesc">'+esc(p.desc)+'</div><div class="stack">'+stack+'</div>'+linkHTML+'</div>';
+    var links = p.links.map(function(l){ return '<a class="link" href="'+esc(l[0])+'" target="_blank" rel="noopener">'+esc(l[1])+' '+ic("link")+'</a>'; });
+    if(p.repo) links.push('<span class="faint">'+esc(p.repo)+'</span>');
+    var body = p.featured
+      ? [["Problem",p.problem],["Architecture",p.desc],["My role",p.role],["Status",p.status]].map(function(x){ return '<div class="pdesc"><b>'+x[0]+'.</b> '+esc(x[1])+'</div>'; }).join("")
+      : '<div class="pdesc">'+esc(p.desc)+'</div>';
+    return '<div class="card"><div class="h"><span class="pic">'+ic(p.icon)+'</span><span class="pname">'+esc(p.name)+'</span><span class="tag">'+esc(p.tag)+'</span></div>'+body+'<div class="stack">'+stack+'</div><div class="plink">'+links.join(" · ")+'</div></div>';
   }
   function renderProjects(){
     var h = '<div class="row b" style="margin-bottom:6px">Projects</div><div class="row faint" style="margin-bottom:10px">'+PROJECTS.length+' projects · type <span class="accent">open &lt;name&gt;</span> to open one</div><div class="cards">';
@@ -247,8 +260,7 @@
   function renderSkills(){
     var h = '<div class="row b" style="margin-bottom:8px">Skills</div>';
     Object.keys(SKILLS).forEach(function(g){
-      var items = SKILLS[g].map(function(s){ return '<span class="st">'+esc(s)+'</span>'; }).join("");
-      h += '<div class="row" style="margin:6px 0"><span class="green b">'+esc(g)+'</span><div class="stack" style="margin-top:5px">'+items+'</div></div>';
+      h += '<div class="row" style="margin:8px 0"><span class="green b">'+esc(g)+':</span> '+esc(SKILLS[g].join(" · "))+'</div>';
     });
     out(h);
   }
@@ -266,11 +278,18 @@
     HACKATHONS.forEach(function(x){ h += '<div class="row" style="margin-bottom:8px"><span class="b">'+esc(x[0])+'</span><br><span class="muted">'+esc(x[1])+'</span></div>'; });
     out(h);
   }
+  function renderRedact(arg, raw){
+    var r = redact(raw || SAMPLE);
+    out((raw ? '' : '<div class="row faint">made-up sample · try: redact followed by your own text</div>')
+      + '<div class="row">'+r.html+'</div><div class="row faint">'+r.count+' masked in your browser, nothing sent. Names are not detected: that is the hard part.</div>');
+  }
+  function renderList(title, list){
+    out('<div class="row b" style="margin-bottom:8px">'+title+'</div>'+list.map(function(x){ return '<div class="row" style="margin-bottom:8px"><span class="b">'+esc(x[0])+'</span><br><span class="muted">'+esc(x[1])+'</span></div>'; }).join(""));
+  }
   function renderContact(){
     out(''
       + '<div class="cmds">'
       +   '<div class="c">'+ic("mail")+' Email</div><div class="d"><a class="link" href="mailto:'+esc(EMAIL)+'">'+esc(EMAIL)+'</a></div>'
-      +   '<div class="c">'+ic("phone")+' Phone</div><div class="d"><a class="link" href="tel:'+esc(PHONE.replace(/\s/g,""))+'">'+esc(PHONE)+'</a></div>'
       +   '<div class="c">'+ic("github")+' GitHub</div><div class="d"><a class="link" href="'+esc(GITHUB)+'" target="_blank" rel="noopener">github.com/rub3nino '+ic("link")+'</a></div>'
       +   '<div class="c">'+ic("linkedin")+' LinkedIn</div><div class="d"><a class="link" href="'+esc(LINKEDIN)+'" target="_blank" rel="noopener">Ruben Havrestiuc '+ic("link")+'</a></div>'
       +   '<div class="c">'+ic("terminal")+' CV</div><div class="d"><a class="link" href="cv.html">Open the CV →</a></div>'
@@ -280,8 +299,8 @@
   var COMMANDS = {
     help: renderHelp, about: renderAbout, whoami: renderAbout,
     projects: renderProjects, work: renderProjects,
-    skills: renderSkills, experience: renderExperience, hackathons: renderHackathons, awards: renderHackathons, contact: renderContact, ls: renderLs,
-    open: function(arg){ if(!arg){ out(line('<span class="pink">open:</span> specify a project, e.g. <span class="accent">open tiivo</span>')); } else { renderOpen(arg); } },
+    skills: renderSkills, experience: renderExperience, hackathons: renderHackathons, awards: renderHackathons, redact: renderRedact, ai: function(){ renderList("AI, the way I use it", AI_WAYS); }, notes: function(){ renderList("Notes", NOTES); }, contact: renderContact, ls: renderLs,
+    open: function(arg){ if(!arg){ out(line('<span class="pink">open:</span> specify a project, e.g. <span class="accent">open frames</span>')); } else { renderOpen(arg); } },
     cv: function(){ out(line('Opening the CV…')); setTimeout(function(){ location.href="cv.html"; },250); },
     github: function(){ out(line('Opening GitHub…')); window.open(GITHUB,"_blank","noopener"); },
     linkedin: function(){ out(line('Opening LinkedIn…')); window.open(LINKEDIN,"_blank","noopener"); },
@@ -297,7 +316,7 @@
     if(cmd===""){ out(line(prompt())); return; }
     echoCommand(cmd); history.push(cmd); hIdx = history.length;
     var parts = cmd.split(/\s+/), name = parts[0].toLowerCase(), arg = parts.slice(1).join(" ").toLowerCase();
-    if(COMMANDS[name]){ COMMANDS[name](arg); }
+    if(COMMANDS[name]){ COMMANDS[name](arg, parts.slice(1).join(" ")); }
     else if(PROJECTS.some(function(p){ return p.key===name; })){ renderOpen(name); }
     else { out(line('<span class="pink">zsh:</span> command not found: <span class="b">'+esc(name)+'</span>. Type <span class="accent">help</span>.')); }
   }
