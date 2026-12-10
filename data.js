@@ -8,7 +8,7 @@
 var STUDIO_NAME = "YNot Studio";     /* the studio I co-founded in 2023 */
 var EMPLOYER_NAME = "Baker Tilly";   /* current employer, Sep 2026 – present */
 var STUDIO_URL = "https://ynot-studio.it";
-var TOOL = "ConSentinel"; /* [CV] spelling. Repo is still github.com/rub3nino/light-sentinel; the site uses "Cosentinel". */
+var TOOL = "ConSentinel"; /* [CV] spelling; the website uses "Cosentinel" */
 
 var NAME = "Ruben Havrestiuc";
 var ROLE = "Software engineer";
@@ -53,9 +53,8 @@ var PROJECTS = [
     built:TOOL + " runs on your laptop and connects over SSH to machines you own. It drives nine scanners, including Nmap, Nuclei, Lynis, OWASP ZAP and sqlmap, and merges the results into one prioritised list of risks in a local SQLite file. Targets must be on an allowlist, and active tests run only behind an explicit --confirm flag.",
     stack:["Python","SQLite","SSH"],
     result:"Open source (MIT). 64 automated tests.", /* [REPO] pyproject.toml declares MIT; 64 test functions counted in tests/ on 10 Dec 2026 */
-    /* DA CONFERMARE: "used by SMEs": how many, with what permission? Until confirmed, do not claim it.
-       Update the repository link after the rename light-sentinel → ConSentinel. */
-    links:[["https://rub3nino.github.io/Cosentinel-site/","Website"],["https://github.com/rub3nino/light-sentinel","Repository"]]
+    /* DA CONFERMARE: "used by SMEs": how many, with what permission? Until confirmed, do not claim it. */
+    links:[["https://rub3nino.github.io/Cosentinel-site/","Website"],["https://github.com/rub3nino/CoSentinel","Repository"]]
   },
   {
     key:"frames", featured:true, icon:"camera", name:"Frames of Me", tag:"Find your photos from a selfie",
@@ -115,10 +114,10 @@ var PROJECTS = [
 
 var EXPERIENCE = [
   {role:JOB_TITLE, org:EMPLOYER_NAME, where:"", when:"Sep 2026 – present", bullets:[ /* [SITO] for the date; title chosen by Ruben. Align the CV PDF. */
-    "I automate processes across the whole company, with a company-wide mandate to do so.",
+    "Automated processes across the whole company, with a company-wide mandate to do so.",
     "Built QuadraJet, an audit tool that runs 15 journal-entry tests on full general ledgers. A consultant's task went from about 8 hours to about 15 minutes of actual work per engagement.",
     "Rebuilt the firm's on-prem server. Several internal projects run on it, with monitoring and security events in Wazuh, Grafana and Loki.",
-    "Anonymise client data before it reaches a local language model, so it stays on the firm's server."]},
+    "Anonymised client data before it reaches a local language model, so it stays on the firm's server."]},
   {role:"Co-founder and Lead Full-Stack Developer", org:STUDIO_NAME, where:"Turin", when:"2023 – present", bullets:[ /* [CV] */
     "Software for small businesses and startups, from requirements to production. Clients include a UK manufacturer, a transport company and a training company.", /* DA CONFERMARE: permission to name clients. If yes: "Clients include SteelYes (UK), Trasporti Balaur and CDC Formazione." [CV] */
     "Application security: OWASP, security headers, DNS and email security. GDPR-compliant data handling."]},

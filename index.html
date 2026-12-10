@@ -49,7 +49,7 @@
   .btn.primary{background:var(--accent);color:#fff}
   .btn:hover{background:#eaf2fd} .btn.primary:hover{background:#0077ed}
   .btn:active{transform:scale(.97)}
-  @media (max-width:560px){ .bar{flex-wrap:wrap;gap:6px} .bar nav{margin-left:0;width:100%} .btn{min-height:44px} .bar nav .btn{order:1} .bar nav .btn.primary,.bar nav .btn[download]{order:0} }
+  @media (max-width:560px){ .bar{flex-wrap:wrap;gap:6px} .bar nav{margin-left:0;width:100%;flex-wrap:wrap;overflow:visible;gap:6px} .btn{min-height:44px;font-size:13px;padding:0 12px} .bar nav .btn{order:1} .bar nav .btn.primary,.bar nav .btn[download]{order:0} }
   .ic{width:1.05em;height:1.05em;vertical-align:-0.16em;flex:none}
   .window{width:100%;max-width:900px;background:var(--win);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:0 30px 60px -20px rgba(0,0,0,.22),0 12px 24px -16px rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column;min-height:560px;max-height:min(80vh,780px);max-height:min(80dvh,780px)}
   .titlebar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(180deg,#f6f6f8,#ececef);border-bottom:1px solid var(--line);user-select:none}
@@ -159,7 +159,7 @@
       <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
       <div class="title">ruben@portfolio — ~</div>
       <div class="chips">
-        <a class="chip" id="chip-in" href="#" target="_blank" rel="noopener">in</a>
+        <a class="chip" href="https://www.linkedin.com/in/ruben-havrestiuc-87592626b/" target="_blank" rel="noopener">in</a>
         <a class="chip" href="https://github.com/rub3nino" target="_blank" rel="noopener">gh</a>
         <a class="chip" href="cv.html">cv</a>
       </div>
@@ -169,7 +169,7 @@
 
   <div class="foot">Built with HTML, CSS and JavaScript, no dependencies. · <a class="link" href="cv.html">Classic view →</a></div>
 
-<script src="data.js?v=1d294822"></script>
+<script src="data.js?v=0ef0f085"></script>
 <script>
 (function(){
   "use strict";
@@ -201,7 +201,6 @@
   }
 
   /* EMAIL, GITHUB, LINKEDIN and all texts come from data.js */
-  document.getElementById("chip-in").href = LINKEDIN;
 
   var ME = { name:NAME, role:ROLE, tagline:SUBTITLE };
 
