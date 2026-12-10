@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#f5f5f7">
 <meta name="color-scheme" content="light">
-<title>Ruben Havrestiuc — Software / Data Engineer</title>
-<meta name="description" content="Data pipelines, vector search and privacy-first AI for sensitive data, with GDPR built in. Projects, experience and CV of Ruben Havrestiuc, Turin.">
+<title>Ruben Havrestiuc — Software engineer</title>
+<meta name="description" content="Software engineer in Turin. Python, TypeScript and Rust: an audit tool in production, a face-search platform and an open-source security scanner. CV and projects.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ruben Havrestiuc — Software / Data Engineer">
-<meta property="og:description" content="Data pipelines, vector search and privacy-first AI for sensitive data, with GDPR built in. Projects, experience and CV of Ruben Havrestiuc, Turin.">
+<meta property="og:title" content="Ruben Havrestiuc — Software engineer">
+<meta property="og:description" content="Software engineer in Turin. Python, TypeScript and Rust: an audit tool in production, a face-search platform and an open-source security scanner. CV and projects.">
 <meta property="og:url" content="https://rub3nino.github.io/portfolio-ruben-havrestiuc/">
 <meta property="og:image" content="https://rub3nino.github.io/portfolio-ruben-havrestiuc/og.png">
-<meta property="og:image:alt" content="Ruben Havrestiuc, Software and Data Engineer: data pipelines, vector search, privacy-first AI">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ruben Havrestiuc, software engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://rub3nino.github.io/portfolio-ruben-havrestiuc/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M9 11l5 5-5 5M17 21h6' stroke='%2330d158' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#f5f5f7;--win:#ffffff;--bar:#ececef;--ink:#1d1d1f;--muted:#6e6e73;--faint:#6e6e73;
+    --bg:#f5f5f7;--win:#ffffff;--bar:#ececef;--ink:#1d1d1f;--muted:#5f5f64;--faint:#5f5f64;
     --line:#e3e3e6;--accent:#0071e3;--accent-ink:#0066cc;--green:#18794e;--pink:#d6336c;--prompt:#18794e;
     --radius:16px;
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",monospace;
     --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
   }
-  @media (prefers-color-scheme: dark){ :root{ --bg:#e9e9ec; } }
   *{box-sizing:border-box}
   html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
   html,body{margin:0;height:100%;overscroll-behavior:none}
@@ -32,19 +33,24 @@
     font-family:var(--sans);
     background:radial-gradient(1200px 700px at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),linear-gradient(180deg,#f5f5f7 0%, #eef0f3 100%);
     color:var(--ink);min-height:100%;display:flex;flex-direction:column;align-items:center;
-    padding:calc(28px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding:0 calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  .ic{width:1.05em;height:1.05em;vertical-align:-0.16em;flex:none}
-  .hr-strip{
-    width:100%;max-width:900px;display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:11px 18px;
-    background:rgba(255,255,255,.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
-    border:1px solid var(--line);border-radius:980px;font-size:14px;color:var(--muted);box-shadow:0 1px 2px rgba(0,0,0,.04);
-  }
-  .hr-strip b{color:var(--ink);font-weight:600}
-  .hr-strip .spacer{flex:1}
-  .btn{appearance:none;border:0;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:500;padding:8px 16px;border-radius:980px;background:var(--accent);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s ease, background .2s ease}
-  .btn:hover{background:#0077ed}
+  .visually-hidden{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
+  #static-overview{font-family:var(--sans);max-width:900px;line-height:1.5}
+  #static-overview h1{font-size:30px;margin:24px 0 4px}
+  #static-overview h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin:22px 0 8px}
+  #static-overview ul{padding-left:18px} #static-overview li{margin:4px 0}
+  .bar{position:sticky;top:0;z-index:20;width:100%;max-width:900px;margin:0 0 18px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;display:flex;align-items:center;gap:12px;
+    background:rgba(245,245,247,.86);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+  .bar .brand{font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap;padding:8px 2px;flex:none}
+  .bar nav{display:flex;gap:8px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
+  .bar nav::-webkit-scrollbar{display:none}
+  .btn{appearance:none;border:1px solid var(--accent-ink);cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:500;padding:0 15px;min-height:40px;border-radius:980px;background:#fff;color:var(--accent-ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s ease, background .2s ease}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn:hover{background:#eaf2fd} .btn.primary:hover{background:#0077ed}
   .btn:active{transform:scale(.97)}
+  @media (max-width:560px){ .bar{flex-wrap:wrap;gap:6px} .bar nav{margin-left:0;width:100%;flex-wrap:wrap;overflow:visible;gap:6px} .btn{min-height:44px;font-size:13px;padding:0 12px} .bar nav .btn{order:1} .bar nav .btn.primary,.bar nav .btn[download]{order:0} }
+  .ic{width:1.05em;height:1.05em;vertical-align:-0.16em;flex:none}
   .window{width:100%;max-width:900px;background:var(--win);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:0 30px 60px -20px rgba(0,0,0,.22),0 12px 24px -16px rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column;min-height:560px;max-height:min(80vh,780px);max-height:min(80dvh,780px)}
   .titlebar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(180deg,#f6f6f8,#ececef);border-bottom:1px solid var(--line);user-select:none}
   .dots{display:flex;gap:8px}
@@ -54,7 +60,7 @@
   .dot.g{background:#28c840;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
   .title{flex:1;text-align:center;font-size:13px;color:var(--faint);font-family:var(--mono);letter-spacing:.2px;margin-right:60px}
   .chips{display:flex;gap:6px}
-  .chip{font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none;padding:3px 9px;border-radius:7px;background:#fff;border:1px solid var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:all .15s ease}
+  .chip{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center;border-radius:8px;background:#fff;border:1px solid var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:all .15s ease}
   .chip:hover{color:var(--accent-ink);border-color:#cfe3fb;background:#f3f8ff}
   .screen{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px clamp(16px,4vw,30px) 8px;font-family:var(--mono);font-size:14px;line-height:1.65;color:var(--ink);scroll-behavior:smooth}
   .screen::-webkit-scrollbar{width:10px}
@@ -86,7 +92,7 @@
   .st{font-family:var(--mono);font-size:11px;color:#3a3a3c;background:#eef1f4;border-radius:6px;padding:3px 8px}
   .card .plink{margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:13px}
   .chiprow{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px}
-  .quick{font-family:var(--mono);font-size:12px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;padding:4px 10px;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:all .14s ease}
+  .quick{font-family:var(--mono);font-size:12px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;padding:8px 12px;min-height:36px;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:all .14s ease}
   .quick:hover{color:var(--accent-ink);border-color:#cfe3fb;background:#f3f8ff}
   .inputline{display:flex;align-items:center;gap:0;padding:4px 0 20px}
   .ps1{color:var(--prompt);font-weight:600;white-space:nowrap}
@@ -95,34 +101,65 @@
   #cmd{flex:1;min-width:40px;border:0;outline:0;background:transparent;font-family:var(--mono);font-size:14px;color:var(--ink);padding:0 0 0 8px;caret-color:var(--accent)}
   .foot{text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);margin-top:14px}
   .foot a{color:var(--faint)}
-  @media (max-width:560px){ .title{display:none} .hero .name{font-size:24px} .screen{font-size:13px} .hr-strip{flex-wrap:wrap;border-radius:18px} }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;z-index:50}
+  .skip:focus{left:8px}
+  @media (max-width:560px){ .title{display:none} .hero .name{font-size:24px} .screen{font-size:13px} }
   @media (hover: none){
-    .btn:hover{background:var(--accent)}
+    .btn:hover{background:#fff} .btn.primary:hover{background:var(--accent)}
     .chip:hover,.quick:hover{color:var(--muted);border-color:var(--line);background:#fff}
     .card:hover{border-color:var(--line);box-shadow:none}
     a.link:hover{border-bottom-color:rgba(10,132,255,.25)}
     .chip:active,.quick:active{background:#eef3fb;border-color:#cfe3fb}
   }
-  @media (pointer: coarse){ #cmd{font-size:16px} }
+  @media (pointer: coarse), (max-width:560px){
+    #cmd{font-size:16px}
+    .chip{min-height:44px;min-width:44px;justify-content:center}
+    .quick{min-height:44px;display:inline-flex;align-items:center}
+    .foot a{display:inline-block;padding:14px 6px}
+    .bar .brand{min-height:44px;display:inline-flex;align-items:center}
+  }
   @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto !important} .btn:active{transform:none} }
 </style>
 </head>
 <body>
+  <a class="skip" href="#screen">Skip to content</a>
 
-  <div class="hr-strip">
-    <span id="hr-ic"></span>
-    <span><b>HR or recruiter?</b> Not comfortable with a terminal? No problem.</span>
-    <span class="spacer"></span>
-    <a class="btn" href="cv.html">Open CV</a>
-    <a class="btn" href="cv/Ruben_Havrestiuc_CV_EN.pdf" download>Download CV (PDF)</a>
-  </div>
+  <header class="bar">
+    <a class="brand" href="#static-overview">Ruben Havrestiuc</a>
+    <nav aria-label="Quick links">
+      <a class="btn primary" href="cv.html">CV</a>
+      <a class="btn" href="#projects" data-cmd="projects">Projects</a>
+      <a class="btn" href="https://github.com/rub3nino" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/ruben-havrestiuc-87592626b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="cv/Ruben_Havrestiuc_CV_EN.pdf" download>Download CV (PDF)</a>
+    </nav>
+  </header>
+
+  <noscript>
+    <style>#static-overview{position:static !important;clip:auto !important;clip-path:none !important;width:auto !important;height:auto !important;overflow:visible !important;white-space:normal !important;margin:0 !important}</style>
+    <p>JavaScript is off. Here is a short overview; open the classic view: <a class="link" href="cv.html">cv.html</a>.</p>
+  </noscript>
+<!-- BUILD:start -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ruben Havrestiuc","jobTitle":"Software engineer","url":"https://rub3nino.github.io/portfolio-ruben-havrestiuc/","address":{"@type":"PostalAddress","addressLocality":"Turin","addressCountry":"IT"},"worksFor":{"@type":"Organization","name":"Baker Tilly"},"alumniOf":[{"@type":"EducationalOrganization","name":"ITC \"G. Sommeiller\""},{"@type":"CollegeOrUniversity","name":"University of Milan"}],"sameAs":["https://github.com/rub3nino","https://www.linkedin.com/in/ruben-havrestiuc-87592626b/","https://ynot-studio.it"],"knowsAbout":["Python","TypeScript","Rust","PostgreSQL","Application security","GDPR"]}</script>
+  <section id="static-overview" class="visually-hidden" aria-label="Overview">
+    <h1>Ruben Havrestiuc</h1>
+    <p><b>Software engineer</b> · I build software, run it in production and keep it secure. Backend, infrastructure and security.</p>
+    <p>Turin, Italy · Italian and Romanian (native) · English B2 · studying Cybersecurity and AI at the University of Milan</p>
+    <h2>Key numbers</h2>
+    <ul><li><b>−40%</b> · manual operating time at Bizzy Quadrigis</li><li><b>~€700/month</b> · SaaS costs saved at Bizzy Quadrigis</li><li><b>~8 hours → ~15 minutes</b> · of a consultant's actual work per engagement, with QuadraJet</li><li><b>~12,700 photos/hour</b> · indexing benchmark of Frames of Me, 4 workers, test photos without faces</li></ul>
+    <h2 id="projects">Selected work</h2>
+    <ul><li><b>QuadraJet</b> — Audit tool, in production at Baker Tilly. Auditors sample a general ledger by hand, and client data cannot leave the firm.</li><li><b>ConSentinel</b> — Open-source security scanner orchestrator. Nine security scanners give nine separate reports, and small companies cannot tell what matters.</li><li><b>Frames of Me</b> — Find your photos from a selfie. After an event, nobody wants to scroll through thousands of photos to find the ones they appear in.</li><li><b>Bizzy Quadrigis</b> — Recruitment website and internal CRM · Milan, hybrid · Dec 2025 – Apr 2026. A recruitment agency ran daily work by hand and on paid SaaS tools.</li></ul>
+    <p><a class="link" href="cv.html">Full CV and all projects (classic view)</a> · <a class="link" href="cv/Ruben_Havrestiuc_CV_EN.pdf" download>Download CV (PDF)</a> · <a class="link" href="https://github.com/rub3nino" target="_blank" rel="noopener">GitHub</a></p>
+  </section>
+<!-- BUILD:end -->
 
   <main class="window" id="win">
     <div class="titlebar">
       <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
       <div class="title">ruben@portfolio — ~</div>
       <div class="chips">
-        <a class="chip" id="chip-in" href="#" target="_blank" rel="noopener">in</a>
+        <a class="chip" href="https://www.linkedin.com/in/ruben-havrestiuc-87592626b/" target="_blank" rel="noopener">in</a>
         <a class="chip" href="https://github.com/rub3nino" target="_blank" rel="noopener">gh</a>
         <a class="chip" href="cv.html">cv</a>
       </div>
@@ -130,9 +167,9 @@
     <div class="screen" id="screen" tabindex="0" role="log" aria-live="polite" aria-label="Terminal output"></div>
   </main>
 
-  <div class="foot">Built with HTML, CSS & JS · zero dependencies · <a class="link" href="cv.html">CV version</a></div>
+  <div class="foot">Built with HTML, CSS and JavaScript, no dependencies. · <a class="link" href="cv.html">Classic view →</a></div>
 
-<script src="data.js?v=7"></script>
+<script src="data.js?v=0ef0f085"></script>
 <script>
 (function(){
   "use strict";
@@ -162,18 +199,10 @@
     if(BRAND[name]) return '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+BRAND[name]+'</svg>';
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[name]||'')+'</svg>';
   }
-  document.getElementById("hr-ic").innerHTML = ic("terminal");
 
-  var LINKEDIN = "https://www.linkedin.com/in/ruben-havrestiuc-87592626b/";
-  var EMAIL    = "havrestiucruben@gmail.com";
-  var GITHUB   = "https://github.com/rub3nino";
-  document.getElementById("chip-in").href = LINKEDIN;
+  /* EMAIL, GITHUB, LINKEDIN and all texts come from data.js */
 
-  var ME = {
-    name:"Ruben Havrestiuc",
-    role:ROLE,
-    tagline:SUBTITLE
-  };
+  var ME = { name:NAME, role:ROLE, tagline:SUBTITLE };
 
   var screen = document.getElementById("screen");
   var history = [], hIdx = -1, inputEl = null;
@@ -192,18 +221,15 @@
       +   '<div class="sub">'+esc(ME.role)+'</div>'
       + '</div></div>'
       + '<div class="grid">'
-      +   kv("Location","Turin · studies in Milan")
-      +   kv("Now","Developer @ Baker Tilly · co-founder YNot Studio")
-      +   kv("Servers","my own · Baker Tilly's, rebuilt · one for my agents")
-      +   kv("Data","Python · SQL · PostgreSQL · pgvector · ETL")
-      +   kv("Code","TypeScript · Rust · Node.js · React")
-      +   kv("Ops","Docker · Linux · Wazuh · Grafana · Loki")
-      +   kv("Security","IT audit · pentesting with local models · GDPR")
-      +   kv("Award","2nd place, Cursor × Sandbox Hackathon Stuttgart")
+      +   kv("Location","Turin, Italy · studying in Milan")
+      +   kv("Now",JOB_TITLE+" at "+EMPLOYER_NAME+" · co-founder of "+STUDIO_NAME+" and Tiivo")
+      +   kv("Stack","Python · TypeScript · Rust · PostgreSQL · Docker")
+      +   kv("Security","OWASP · penetration testing · hardening · GDPR")
+      +   kv("Award","2nd place, Cursor × Sandbox Founders Hackathon, Stuttgart")
       + '</div>'
       + '<div class="row muted" style="margin-top:12px">'+esc(ME.tagline)+'</div>'
-      + '<div class="row faint" style="margin-top:12px">Type <span class="accent b">help</span> to see the commands, or click a shortcut:</div>'
-      + quickRow(["projects","infra","ai","experience","skills","contact","cv"]);
+      + '<div class="row faint" style="margin-top:12px">Type a command, or use the buttons above.</div>'
+      + quickRow(["projects","experience","skills","hackathons","contact","cv"]);
     out(h);
   }
   function kv(k,v){ return '<div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div>'; }
@@ -213,9 +239,9 @@
     var rows = [
       ["help","Show this list"],["about","Who I am"],
       ["projects","All projects (with links and stack)"],["open &lt;name&gt;","Open a project (e.g. open quadra)"],
-      ["infra","Servers and labs I run"],["skills","Technical skills"],["experience","Experience"],["hackathons","Hackathons and awards"],
-      ["ai","How I use AI"],["notes","Short articles"],["contact","Get in touch"],
-      ["cv","Open the CV (Apple-style, for HR)"],["github / linkedin","Open the profiles"],
+      ["skills","Technical skills"],["experience","Experience"],["hackathons","Hackathons and awards"],
+      ["ai","How I work with AI"],["contact","Get in touch"],
+      ["cv","Open the classic view (CV)"],["github / linkedin","Open the profiles"],
       ["ls","List the projects"],["clear","Clear the terminal"]
     ];
     var h = '<div class="row b" style="margin-bottom:8px">Available commands</div><div class="cmds">';
@@ -228,7 +254,7 @@
     out(''
       + '<div class="row"><span class="b">'+esc(ME.name)+'</span> — '+esc(ME.role)+'</div>'
       + '<div class="row" style="margin-top:8px">'+esc(ME.tagline)+'</div>'
-      + '<div class="row muted" style="margin-top:8px">I run what I build: architecture, code, the server it runs on, monitoring and security. I built my own server, then rebuilt Baker Tilly\'s, which now runs several of the firm\'s projects, QuadraJet included. With YNot Studio I build for SMEs; in parallel I do IT audit and penetration testing. Studying Cybersecurity and AI at the University of Milan.</div>'
+      + '<div class="row muted" style="margin-top:8px">'+esc(ABOUT)+'</div>'
       + '<div class="row muted" style="margin-top:8px">'+esc(LANGUAGES)+'</div>'
       + quickRow(["projects","experience","skills","contact"]));
   }
@@ -236,9 +262,9 @@
   function cardHTML(p){
     var stack = p.stack.map(function(s){ return '<span class="st">'+esc(s)+'</span>'; }).join("");
     var links = p.links.map(function(l){ return '<a class="link" href="'+esc(l[0])+'" target="_blank" rel="noopener">'+esc(l[1])+' '+ic("link")+'</a>'; });
-    if(p.repo) links.push('<span class="faint">'+esc(p.repo)+'</span>');
+    if(p.note) links.push('<span class="faint">'+esc(p.note)+'</span>');
     var body = p.featured
-      ? [["Problem",p.problem],["Architecture",p.desc],["My role",p.role],["Status",p.status]].map(function(x){ return '<div class="pdesc"><b>'+x[0]+'.</b> '+esc(x[1])+'</div>'; }).join("")
+      ? [["Problem",p.problem],["What I built",p.built],["Result",p.result]].map(function(x){ return '<div class="pdesc"><b>'+x[0]+'.</b> '+esc(x[1])+'</div>'; }).join("")
       : '<div class="pdesc">'+esc(p.desc)+'</div>';
     return '<div class="card"><div class="h"><span class="pic">'+ic(p.icon)+'</span><span class="pname">'+esc(p.name)+'</span><span class="tag">'+esc(p.tag)+'</span></div>'+body+'<div class="stack">'+stack+'</div><div class="plink">'+links.join(" · ")+'</div></div>';
   }
@@ -258,27 +284,27 @@
   }
   function renderSkills(){
     var h = '<div class="row b" style="margin-bottom:8px">Skills</div>';
-    Object.keys(SKILLS).forEach(function(g){
-      h += '<div class="row" style="margin:8px 0"><span class="green b">'+esc(g)+':</span> '+esc(SKILLS[g].join(" · "))+'</div>';
+    SKILLS.forEach(function(g){
+      h += '<div class="row" style="margin:8px 0"><span class="green b">'+esc(g[0])+':</span> '+esc(g[1].join(" · "))+'</div>';
     });
     out(h);
   }
   function renderExperience(){
     var h = '<div class="row b" style="margin-bottom:8px">Experience</div>';
     EXPERIENCE.forEach(function(e){
-      h += '<div style="margin:0 0 12px"><div class="row"><span class="b">'+esc(e.role)+'</span> <span class="muted">· '+esc(e.org)+'</span>'+(e.when?' <span class="faint">· '+esc(e.when)+'</span>':'')+'</div>';
+      h += '<div style="margin:0 0 12px"><div class="row"><span class="b">'+esc(e.role)+'</span> <span class="muted">· '+(e.org===STUDIO_NAME&&STUDIO_URL?'<a class="link" href="'+esc(STUDIO_URL)+'" target="_blank" rel="noopener">'+esc(e.org)+'</a>':esc(e.org))+'</span>'+(e.where?' <span class="faint">· '+esc(e.where)+'</span>':'')+(e.when?' <span class="faint">· '+esc(e.when)+'</span>':'')+'</div>';
       e.bullets.forEach(function(b){ h += '<div class="row muted">• '+esc(b)+'</div>'; });
       h += '</div>';
     });
-    out(h+'<div class="row faint">Full detail, education and certifications in the <a class="link" href="cv.html">CV →</a></div>');
+    out(h+'<div class="row faint">Education and certifications in the <a class="link" href="cv.html#education">classic view →</a></div>');
   }
   function renderHackathons(){
     var h = '<div class="row b" style="margin-bottom:8px">Hackathons &amp; awards</div>';
-    HACKATHONS.forEach(function(x){ h += '<div class="row" style="margin-bottom:8px"><span class="b">'+esc(x[0])+'</span><br><span class="muted">'+esc(x[1])+'</span></div>'; });
+    HACKATHONS.forEach(function(x){ h += '<div class="row" style="margin-bottom:8px"><span class="b">'+esc(x[0])+'</span><br><span class="muted">'+esc(x[1])+'</span>'+(x[2]?' · <a class="link" href="'+esc(x[2][0])+'" target="_blank" rel="noopener">'+esc(x[2][1])+' '+ic("link")+'</a>':'')+'</div>'; });
     out(h);
   }
   function renderList(title, list){
-    out('<div class="row b" style="margin-bottom:8px">'+title+'</div>'+list.map(function(x){ return '<div class="row" style="margin-bottom:8px"><span class="b">'+esc(x[0])+'</span><br><span class="muted">'+esc(x[1])+'</span></div>'; }).join(""));
+    out('<div class="row b" style="margin-bottom:8px">'+title+'</div>'+list.map(function(x){ return '<div class="row muted" style="margin-bottom:8px">'+esc(x)+'</div>'; }).join(""));
   }
   function renderContact(){
     out(''
@@ -286,16 +312,16 @@
       +   '<div class="c">'+ic("mail")+' Email</div><div class="d"><a class="link" href="mailto:'+esc(EMAIL)+'">'+esc(EMAIL)+'</a></div>'
       +   '<div class="c">'+ic("github")+' GitHub</div><div class="d"><a class="link" href="'+esc(GITHUB)+'" target="_blank" rel="noopener">github.com/rub3nino '+ic("link")+'</a></div>'
       +   '<div class="c">'+ic("linkedin")+' LinkedIn</div><div class="d"><a class="link" href="'+esc(LINKEDIN)+'" target="_blank" rel="noopener">Ruben Havrestiuc '+ic("link")+'</a></div>'
-      +   '<div class="c">'+ic("terminal")+' CV</div><div class="d"><a class="link" href="cv.html">Open the CV →</a></div>'
+      +   '<div class="c">'+ic("doc")+' CV</div><div class="d"><a class="link" href="cv.html">Open the classic view →</a></div>'
       + '</div>');
   }
 
   var COMMANDS = {
     help: renderHelp, about: renderAbout, whoami: renderAbout,
     projects: renderProjects, work: renderProjects,
-    skills: renderSkills, experience: renderExperience, hackathons: renderHackathons, awards: renderHackathons, ai: function(){ renderList("AI, the way I use it", AI_WAYS); }, infra: function(){ renderList("Infrastructure I run", INFRA); }, servers: function(){ renderList("Infrastructure I run", INFRA); }, notes: function(){ renderList("Notes", NOTES); }, contact: renderContact, ls: renderLs,
+    skills: renderSkills, experience: renderExperience, hackathons: renderHackathons, awards: renderHackathons, ai: function(){ renderList("How I work with AI", AI_WAYS); }, contact: renderContact, ls: renderLs,
     open: function(arg){ if(!arg){ out(line('<span class="pink">open:</span> specify a project, e.g. <span class="accent">open frames</span>')); } else { renderOpen(arg); } },
-    cv: function(){ out(line('Opening the CV…')); setTimeout(function(){ location.href="cv.html"; },250); },
+    cv: function(){ out(line('Opening the classic view…')); setTimeout(function(){ location.href="cv.html"; },250); },
     github: function(){ out(line('Opening GitHub…')); window.open(GITHUB,"_blank","noopener"); },
     linkedin: function(){ out(line('Opening LinkedIn…')); window.open(LINKEDIN,"_blank","noopener"); },
     clear: function(){ document.querySelectorAll(".screen .block").forEach(function(b){ b.remove(); }); },
@@ -331,7 +357,10 @@
 
   document.addEventListener("click", function(e){
     var q=e.target.closest("[data-cmd]");
-    if(q){ var c=q.getAttribute("data-cmd"); if(inputEl){ inputEl.value=""; } run(c); scrollDown(); focusInput(); return; }
+    if(q){ e.preventDefault(); var c=q.getAttribute("data-cmd"); if(inputEl){ inputEl.value=""; } run(c); scrollDown();
+      /* bar buttons on touch devices do not pull up the keyboard */
+      if(!(q.closest(".bar") && window.matchMedia && window.matchMedia("(pointer: coarse)").matches)){ focusInput(); }
+      return; }
     if(e.target.closest("a")) return;
     if(e.target.closest(".window")){ focusInput(); }
   });

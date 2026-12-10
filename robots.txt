@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rub3nino.github.io/portfolio-ruben-havrestiuc/sitemap.xml
