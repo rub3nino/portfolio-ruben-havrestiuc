@@ -112,7 +112,13 @@
     a.link:hover{border-bottom-color:rgba(10,132,255,.25)}
     .chip:active,.quick:active{background:#eef3fb;border-color:#cfe3fb}
   }
-  @media (pointer: coarse){ #cmd{font-size:16px} }
+  @media (pointer: coarse), (max-width:560px){
+    #cmd{font-size:16px}
+    .chip{min-height:44px;min-width:44px;justify-content:center}
+    .quick{min-height:44px;display:inline-flex;align-items:center}
+    .foot a{display:inline-block;padding:14px 6px}
+    .bar .brand{min-height:44px;display:inline-flex;align-items:center}
+  }
   @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto !important} .btn:active{transform:none} }
 </style>
 </head>
