@@ -6,7 +6,7 @@ var CV_PDF = "cv/Ruben_Havrestiuc_CV_EN.pdf";
 
 var HIGHLIGHTS = [
   "Rebuilt Baker Tilly's on-prem server, which now runs several of the firm's projects",
-  "QuadraJet, my audit tool, in production at Baker Tilly: client data is anonymised before a local model sees it",
+  "QuadraJet, my audit tool, in production at Baker Tilly: work that took a full day now takes 15 minutes",
   "My own servers, including one where my AI agents work with free rein on isolated instances",
   "2nd place at the Cursor × Sandbox Founders Hackathon, Stuttgart (Nonnina)",
   "ConSentinel, my open-source security tool, live and used by SMEs"
@@ -39,7 +39,7 @@ var PROJECTS = [
     desc:"Reads the full ledger, runs 15 journal-entry tests (ISA Italia 240) and prepares the working paper. Client data is anonymised before it reaches the model. The model runs locally, and a small RAG layer gives it the context it needs to understand the ledger. Nothing leaves the firm's server.",
     stack:["Python","FastAPI","PostgreSQL","Ollama","RAG","React","Docker"],
     role:"Built end to end, including the server it runs on and its security.",
-    status:"In production at Baker Tilly.",
+    status:"In production at Baker Tilly. Work that used to take an auditor a full working day now takes 15 minutes.",
     links:[["https://quadra.co-sentinel.com","quadra.co-sentinel.com"]], repo:"private, under NDA"
   },
   {
@@ -106,7 +106,7 @@ var EXPERIENCE = [
   {role:"Developer", org:"Baker Tilly Revisa S.p.A.", when:"Sep 2026 – present", bullets:[
     "Automate the firm's repetitive work, so auditors can focus where human judgement is needed.",
     "Rebuilt the firm's on-prem server, which now runs several of its internal projects.",
-    "Built and run QuadraJet: client data is anonymised before a local model sees it, and a small RAG layer gives the model its context.",
+    "Built and run QuadraJet, which cut a full day of work to 15 minutes. Client data is anonymised before a local model sees it, and a small RAG layer gives the model its context.",
     "Monitoring and security events with Wazuh, Grafana and Loki."]},
   {role:"In parallel with development", org:"IT Audit & Penetration Testing", when:"ongoing", bullets:[
     "Assessment of servers, networks and applications, vulnerability findings and remediation."]},
