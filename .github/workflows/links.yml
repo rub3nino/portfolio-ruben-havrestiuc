@@ -1,0 +1,14 @@
+name: links
+on:
+  push:
+  schedule:
+    - cron: "0 7 * * 1"
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude linkedin.com --exclude "^mailto:" index.html cv.html data.js
+          fail: true

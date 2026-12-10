@@ -94,9 +94,9 @@ var PROJECTS = [
   },
   {
     key:"muster", icon:"doc", name:"Muster and iscrizioni", tag:"Registration software for camps and events",
-    desc:"iscrizioni is a single Rust binary with one SQLite file, an embeddable form and an admin panel; CI runs cargo test and a secret scan. Muster holds the design system and every screen in English, Italian and Romanian; the server is being ported onto it.", /* [REPO] */
+    desc:"iscrizioni (private repository) is a single Rust binary with one SQLite file, an embeddable form and an admin panel; CI runs cargo test and a secret scan. Muster holds the design system and every screen in English, Italian and Romanian; the server is being ported onto it.", /* [REPO] */
     stack:["Rust","SQLite","Axum","Docker"],
-    links:[["https://github.com/rub3nino/iscrizioni","iscrizioni"],["https://github.com/rub3nino/Muster","Muster"]]
+    links:[["https://github.com/rub3nino/Muster","Muster"]]
   },
   {
     key:"nonnina", icon:"phone", name:"Nonnina", tag:"Voice companion · 2nd place, Stuttgart",
