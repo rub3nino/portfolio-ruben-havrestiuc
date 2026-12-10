@@ -41,7 +41,8 @@
   .nav a.navlink:hover{color:var(--ink);text-decoration:none}
   .nav a.back{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:8px 11px;min-height:36px;background:#fff;display:inline-flex;align-items:center;gap:6px;margin-left:6px}
   .nav a.back:hover{color:var(--accent-ink);text-decoration:none;border-color:#cfe3fb}
-  @media(max-width:760px){ .nav .navlink.sec{display:none} }
+  .nav a.back .short{display:none}
+  @media(max-width:760px){ .nav .navlink.sec{display:none} .nav .brand{font-size:14px} .nav a.navlink{padding:12px 7px} .nav a.back .full{display:none} .nav a.back .short{display:inline} }
   .wrap{max-width:880px;margin:0 auto;padding:0 calc(22px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left))}
   header.hero{padding:48px 0 30px;border-bottom:1px solid var(--line)}
   .hero h1{font-size:clamp(34px,6vw,52px);line-height:1.04;letter-spacing:-.025em;font-weight:700;margin:0}
@@ -100,6 +101,7 @@
   .hl{margin:0;padding:0 0 0 18px}
   .hl li{font-size:15px;color:var(--muted);margin:6px 0}
   .hl li b{color:var(--ink);font-weight:600}
+  .hl li a{text-decoration:underline;text-underline-offset:2px}
   .edu{display:grid;grid-template-columns:170px 1fr;gap:6px 26px;margin-bottom:22px}
   .edu .when{color:var(--faint);font-size:14px}
   .edu h3{font-weight:600;font-size:16px;margin:0}
@@ -153,7 +155,7 @@
       <a class="navlink sec" href="#education">Education</a>
       <a class="navlink" href="https://github.com/rub3nino" target="_blank" rel="noopener">GitHub</a>
       <a class="navlink" href="https://www.linkedin.com/in/ruben-havrestiuc-87592626b/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="back" href="index.html">Back to the terminal</a>
+      <a class="back" href="index.html"><span class="full">Back to the terminal</span><span class="short" aria-hidden="true">Terminal</span></a>
     </div>
   </nav>
 
