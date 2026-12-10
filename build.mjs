@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-/* Builds the static home page from data.js.
+/* Builds the static parts of the site from data.js.
    Usage: node build.mjs            (Node >= 18, no dependencies)
-   - renders every section between <!-- BUILD:start --> and <!-- BUILD:end --> in index.html
-   - updates the data.js?v=<hash> cache-buster in terminal.html
-   - fails if a forbidden word or an unconfirmed marker leaks into the generated HTML */
+   - cv.html:    every section between <!-- BUILD:start --> and <!-- BUILD:end -->
+   - index.html: the hidden static overview and the JSON-LD between the same markers,
+                 plus the data.js?v=<hash> cache-buster of the terminal script
+   - fails if a banned word or an unconfirmed marker leaks into the generated HTML;
+     warns while {{STUDIO_NAME}} / {{EMPLOYER_NAME}} are still undecided */
 import { readFileSync, writeFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { createHash } from "node:crypto";
@@ -25,7 +27,6 @@ const P = {
   music:'<path d="M9 18V6l10-2v12"/><circle cx="6.4" cy="18" r="2.4"/><circle cx="16.4" cy="16" r="2.4"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3.6 6.8l8.4 5.8 8.4-5.8"/>',
   phone:'<path d="M6.5 3.7l2 .3c.6.1 1.1.5 1.2 1.1l.5 2.1c.1.5-.1 1.1-.6 1.4L8 10a12 12 0 0 0 6 6l1.4-1.6c.3-.4.9-.6 1.4-.5l2.1.5c.6.1 1 .6 1.1 1.2l.3 2c.1.9-.6 1.8-1.6 1.8A15.5 15.5 0 0 1 4.7 5.3c0-1 .8-1.7 1.8-1.6z"/>',
-  pin:'<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
   branch:'<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 10.2c0 4.3-6 3.8-11 5.8"/>',
   tent:'<path d="M3 20L12 4l9 16z"/><path d="M12 13l-4 7M12 13l4 7"/>',
   link:'<path d="M7 17L17 7"/><path d="M8 7h9v9"/>',
@@ -64,7 +65,8 @@ const compact = (p) => `
         ${links(p)}
       </article>`;
 
-const html = `
+/* ---------- cv.html: the classic view ---------- */
+const cvHtml = `
     <header class="hero">
       <h1>${esc(D.NAME)}</h1>
       <p class="role">${esc(D.ROLE)}</p>
@@ -124,8 +126,8 @@ const html = `
 
     <section id="hackathons">
       <h2>Hackathons &amp; awards</h2>
-      <ul class="hl">${D.HACKATHONS.map(([a, b]) => `
-        <li><b>${esc(a)}</b> — ${esc(b)}</li>`).join("")}
+      <ul class="hl">${D.HACKATHONS.map(([a, b, proof]) => `
+        <li><b>${esc(a)}</b> — ${esc(b)}${proof ? ` · <a href="${esc(proof[0])}"${ext(proof[0])}>${esc(proof[1])} ${ic("link")}</a>` : ""}</li>`).join("")}
       </ul>
     </section>
 
@@ -156,20 +158,47 @@ const html = `
     </section>
 `;
 
-/* guards: nothing unconfirmed and no banned word reaches the page */
-const banned = /DA CONFERMARE|passionate|driven|cutting-edge|leverage|seamless|robust|innovative|world-class|free rein|nerd|Data Engineer|data pipelines|vector search|privacy-first/i;
-const m = html.match(banned);
-if (m) { console.error(`build.mjs: forbidden text in generated HTML: "${m[0]}"`); process.exit(1); }
+/* ---------- index.html: hidden static overview + JSON-LD ---------- */
+const person = {
+  "@context": "https://schema.org", "@type": "Person", name: D.NAME, jobTitle: D.ROLE, url: D.SITE_URL,
+  address: { "@type": "PostalAddress", addressLocality: "Turin", addressCountry: "IT" },
+  ...(D.EMPLOYER_NAME === "Baker Tilly" ? { worksFor: { "@type": "Organization", name: "Baker Tilly" } } : {}),
+  alumniOf: [{ "@type": "EducationalOrganization", name: 'ITC "G. Sommeiller"' }, { "@type": "CollegeOrUniversity", name: "University of Milan" }],
+  sameAs: [D.GITHUB, D.LINKEDIN].concat(D.STUDIO_URL ? [D.STUDIO_URL] : []),
+  knowsAbout: ["Python", "TypeScript", "Rust", "PostgreSQL", "Application security", "GDPR"]
+};
+const overview = `
+  <script type="application/ld+json">${JSON.stringify(person).replace(/</g, "\\u003c")}</script>
+  <section id="static-overview" class="visually-hidden" aria-label="Overview">
+    <h1>${esc(D.NAME)}</h1>
+    <p><b>${esc(D.ROLE)}</b> · ${esc(D.SUBTITLE)}</p>
+    <p>${esc(D.FACTS)}</p>
+    <h2>Key numbers</h2>
+    <ul>${D.NUMBERS.map(([n, d]) => `<li><b>${esc(n)}</b> · ${esc(d)}</li>`).join("")}</ul>
+    <h2 id="projects">Selected work</h2>
+    <ul>${D.PROJECTS.filter((p) => p.featured).map((p) => `<li><b>${esc(p.name)}</b> — ${esc(p.tag)}. ${esc(p.problem)}</li>`).join("")}</ul>
+    <p><a class="link" href="cv.html">Full CV and all projects (classic view)</a> · <a class="link" href="${esc(D.CV_PDF)}" download>Download CV (PDF)</a> · <a class="link" href="${esc(D.GITHUB)}" target="_blank" rel="noopener">GitHub</a></p>
+  </section>
+`;
 
-const indexPath = new URL("./index.html", import.meta.url);
-const index = readFileSync(indexPath, "utf8");
-const re = /(<!-- BUILD:start[^>]*-->)[\s\S]*?(<!-- BUILD:end -->)/;
-if (!re.test(index)) { console.error("build.mjs: BUILD markers not found in index.html"); process.exit(1); }
-writeFileSync(indexPath, index.replace(re, (_, a, b) => `${a}${html}${b}`));
+/* guards: nothing unconfirmed and no banned word reaches a page */
+const banned = /DA CONFERMARE|passionate|driven|cutting-edge|leverage|seamless|robust|innovative|world-class|free rein|nerd|Data Engineer|data pipelines|vector search|privacy-first|full day|one day|formerly/i;
+for (const [name, html] of [["cv.html", cvHtml], ["index.html", overview]]) {
+  const m = html.match(banned);
+  if (m) { console.error(`build.mjs: forbidden text in generated ${name}: "${m[0]}"`); process.exit(1); }
+}
+if (/\{\{/.test(cvHtml + overview)) console.warn("build.mjs: WARNING: {{STUDIO_NAME}} / {{EMPLOYER_NAME}} are still undecided in data.js; do not publish.");
 
-const termPath = new URL("./terminal.html", import.meta.url);
+const re = /(<!-- BUILD:start -->)[\s\S]*?(<!-- BUILD:end -->)/;
+function inject(file, html, extra) {
+  const url = new URL(`./${file}`, import.meta.url);
+  let s = readFileSync(url, "utf8");
+  if (!re.test(s)) { console.error(`build.mjs: BUILD markers not found in ${file}`); process.exit(1); }
+  s = s.replace(re, (_, a, b) => `${a}${html}${b}`);
+  if (extra) s = extra(s);
+  writeFileSync(url, s);
+}
 const hash = createHash("sha1").update(dataSrc).digest("hex").slice(0, 8);
-const term = readFileSync(termPath, "utf8").replace(/data\.js\?v=[0-9a-f]+/, `data.js?v=${hash}`);
-writeFileSync(termPath, term);
-
-console.log(`index.html built (${D.PROJECTS.length} projects, ${D.EXPERIENCE.length} roles); terminal.html data.js?v=${hash}`);
+inject("cv.html", cvHtml);
+inject("index.html", overview, (s) => s.replace(/data\.js\?v=[0-9a-f]+/, `data.js?v=${hash}`));
+console.log(`built cv.html (${D.PROJECTS.length} projects, ${D.EXPERIENCE.length} roles) and index.html overview; data.js?v=${hash}`);
