@@ -15,15 +15,6 @@ var HIGHLIGHTS = [
 /* featured: problem → architecture → my role → result/status → repo */
 var PROJECTS = [
   {
-    key:"pipeline", featured:true, icon:"doc", name:"Legal Document Pipeline", tag:"In progress",
-    problem:"Italian legal documents are full of personal data, so they cannot be searched or analysed as they are.",
-    desc:"OCR → text extraction → anonymisation of Italian PII (codice fiscale, IBAN, P.IVA) → metadata tagging → embeddings in a vector database, with monitoring and data-quality tests.",
-    stack:["Python","OCR","GCP","BigQuery","dbt","vector database"],
-    role:"Design and development.",
-    status:"In progress. BigQuery, dbt and OCR are what I am learning by building it.",
-    links:[], repo:"repository not public yet"
-  },
-  {
     key:"frames", featured:true, icon:"camera", name:"Frames of Me", tag:"face search · privacy-first",
     problem:"After an event, nobody wants to scroll through thousands of photos to find the ones they are in.",
     desc:"A Python service computes face embeddings (InsightFace). PostgreSQL + pgvector searches them through HNSW indexes, one per album. Workers consume a job queue kept in Postgres. Consent can be withdrawn and retention runs automatically.",
@@ -48,7 +39,7 @@ var PROJECTS = [
     desc:"Reads the full ledger, runs 15 journal-entry tests (ISA Italia 240) and prepares the working paper. Client data is anonymised before it reaches the model. The model runs locally, and a small RAG layer gives it the context it needs to understand the ledger. Nothing leaves the firm's server.",
     stack:["Python","FastAPI","PostgreSQL","Ollama","RAG","React","Docker"],
     role:"Built end to end, including the server it runs on and its security.",
-    status:"In production. Users: [DA CONFERMARE] · offices: [DA CONFERMARE] · time saved: [DA CONFERMARE].",
+    status:"In production at Baker Tilly.",
     links:[["https://quadra.co-sentinel.com","quadra.co-sentinel.com"]], repo:"private, under NDA"
   },
   {
@@ -119,7 +110,8 @@ var EXPERIENCE = [
     "Monitoring and security events with Wazuh, Grafana and Loki."]},
   {role:"In parallel with development", org:"IT Audit & Penetration Testing", when:"ongoing", bullets:[
     "Assessment of servers, networks and applications, vulnerability findings and remediation."]},
-  {role:"Co-founder & Lead Full-Stack Developer", org:"Otto Studio", when:"Turin · 2023 – present", bullets:[
+  {role:"Co-founder & Lead Full-Stack Developer", org:"YNot Studio", when:"Turin · 2023 – present", bullets:[
+    "Started in 2023 as Otto Studio; we closed it and opened YNot Studio, a larger company (ynot-studio.it).",
     "Software and AI automation for SMEs, from requirements and architecture to production.",
     "Application security (OWASP, DNS/email security, security headers) and GDPR-compliant data handling."]}
 ];
