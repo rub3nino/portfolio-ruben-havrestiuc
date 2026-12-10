@@ -103,6 +103,8 @@
   .hl li{font-size:15px;color:var(--muted);margin:6px 0}
   .hl li b{color:var(--ink);font-weight:600}
   .hl li a{text-decoration:underline;text-underline-offset:2px}
+  .exp h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+  .exp h3 a:hover{text-decoration-color:currentColor}
   .edu{display:grid;grid-template-columns:170px 1fr;gap:6px 26px;margin-bottom:22px}
   .edu .when{color:var(--faint);font-size:14px}
   .edu h3{font-weight:600;font-size:16px;margin:0}
@@ -124,7 +126,8 @@
   }
   @media (prefers-reduced-motion: reduce){ *{transition:none !important} html{scroll-behavior:auto} }
   @media print{
-    @page{margin:7mm}
+    @page{size:A4;margin:12mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .nav,.skip,footer,.actions,.pic,.pgrid .stack,#ai,#education .edu:last-child{display:none}
     body{background:#fff;font-size:10px;line-height:1.2}
     .wrap{padding:0;max-width:none}
@@ -184,19 +187,19 @@
 
     <section id="about">
       <h2>About</h2>
-      <p class="lead">I'm a software engineer from Turin. Since 2023 I have built software for small businesses and startups as co-founder of {{STUDIO_NAME}}. I now work as an Automation &amp; AI Engineer at {{EMPLOYER_NAME}}, where I have a company-wide mandate to automate processes. I built QuadraJet, an audit tool that reads full general ledgers. I like to own a problem from design to production: the code, the server it runs on and its security. I study Cybersecurity and AI at the University of Milan.</p>
+      <p class="lead">I'm a software engineer from Turin. Since 2023 I have built software for small businesses and startups as co-founder of YNot Studio. I now work as an Automation &amp; AI Engineer at Baker Tilly, where I have a company-wide mandate to automate processes. I built QuadraJet, an audit tool that reads full general ledgers. I like to own a problem from design to production: the code, the server it runs on and its security. I study Cybersecurity and AI at the University of Milan.</p>
     </section>
 
     <section id="projects">
       <h2>Selected work</h2>
       <div class="cases">
       <article class="proj" id="p-quadra">
-        <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>QuadraJet</h3><span class="tag">Audit tool, in production at {{EMPLOYER_NAME}}</span></div>
+        <div class="pt"><span class="pic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>QuadraJet</h3><span class="tag">Audit tool, in production at Baker Tilly</span></div>
         <dl>
           <dt>Problem</dt><dd>Auditors sample a general ledger by hand, and client data cannot leave the firm.</dd>
           <dt>What I built</dt><dd>A tool that reads the full ledger, runs 15 journal-entry tests (ISA Italia 240) and prepares the working paper. Client data is anonymised before a local language model sees it, and the model runs on the firm's own server. I also built and secured that server.</dd>
           <dt>Stack</dt><dd>Python · FastAPI · PostgreSQL · Ollama · RAG · React · Docker</dd>
-          <dt>Result</dt><dd>In production at {{EMPLOYER_NAME}}. A consultant's task went from about 8 hours to about 15 minutes of actual work per engagement.</dd>
+          <dt>Result</dt><dd>In production at Baker Tilly. A consultant's task went from about 8 hours to about 15 minutes of actual work per engagement.</dd>
         </dl>
         <div class="pl"><a href="https://quadra.co-sentinel.com" target="_blank" rel="noopener">Product page <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><span class="note">Source code is private, under NDA.</span></div>
       </article>
@@ -283,7 +286,7 @@
       <div class="exp">
         <div class="when">Sep 2026 – present</div>
         <div>
-          <h3>{{EMPLOYER_NAME}}</h3>
+          <h3>Baker Tilly</h3>
           <div class="pos">Automation &amp; AI Engineer</div>
           <ul><li>I automate processes across the whole company, with a company-wide mandate to do so.</li><li>Built QuadraJet, an audit tool that runs 15 journal-entry tests on full general ledgers. A consultant's task went from about 8 hours to about 15 minutes of actual work per engagement.</li><li>Rebuilt the firm's on-prem server. Several internal projects run on it, with monitoring and security events in Wazuh, Grafana and Loki.</li><li>Anonymise client data before it reaches a local language model, so it stays on the firm's server.</li></ul>
         </div>
@@ -291,7 +294,7 @@
       <div class="exp">
         <div class="when">2023 – present</div>
         <div>
-          <h3>{{STUDIO_NAME}}</h3>
+          <h3><a href="https://ynot-studio.it" target="_blank" rel="noopener">YNot Studio</a></h3>
           <div class="pos">Co-founder and Lead Full-Stack Developer · Turin</div>
           <ul><li>Software for small businesses and startups, from requirements to production. Clients include a UK manufacturer, a transport company and a training company.</li><li>Application security: OWASP, security headers, DNS and email security. GDPR-compliant data handling.</li></ul>
         </div>

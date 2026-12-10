@@ -1,14 +1,20 @@
 #!/usr/bin/env node
 /* Builds the static parts of the site from data.js.
    Usage: node build.mjs            (Node >= 18, no dependencies)
+          node build.mjs --pdf      also prints cv.html to cv/Ruben_Havrestiuc_CV_EN.pdf with headless Chrome
    - cv.html:    every section between <!-- BUILD:start --> and <!-- BUILD:end -->
    - index.html: the hidden static overview and the JSON-LD between the same markers,
                  plus the data.js?v=<hash> cache-buster of the terminal script
-   - fails if a banned word or an unconfirmed marker leaks into the generated HTML;
-     warns while {{STUDIO_NAME}} / {{EMPLOYER_NAME}} are still undecided */
-import { readFileSync, writeFileSync } from "node:fs";
+   - fails if a banned word, an unconfirmed marker or a {{placeholder}} leaks into the generated HTML
+   - --pdf: A4, 12 mm margins, backgrounds on, no header/footer; the print stylesheet of cv.html
+     hides the nav, the footer and the buttons. Chrome is looked up in $CHROME, then the usual paths. */
+import { readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { createHash } from "node:crypto";
+import { spawn } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const dataSrc = readFileSync(new URL("./data.js", import.meta.url), "utf8");
 const D = createContext({});
@@ -103,7 +109,7 @@ const cvHtml = `
       <div class="exp">
         <div class="when">${esc(e.when)}</div>
         <div>
-          <h3>${esc(e.org)}</h3>
+          <h3>${e.org === D.STUDIO_NAME && D.STUDIO_URL ? `<a href="${esc(D.STUDIO_URL)}"${ext(D.STUDIO_URL)}>${esc(e.org)}</a>` : esc(e.org)}</h3>
           <div class="pos">${esc(e.role)}${e.where ? " · " + esc(e.where) : ""}</div>
           <ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
         </div>
@@ -187,7 +193,7 @@ for (const [name, html] of [["cv.html", cvHtml], ["index.html", overview]]) {
   const m = html.match(banned);
   if (m) { console.error(`build.mjs: forbidden text in generated ${name}: "${m[0]}"`); process.exit(1); }
 }
-if (/\{\{/.test(cvHtml + overview)) console.warn("build.mjs: WARNING: {{STUDIO_NAME}} / {{EMPLOYER_NAME}} are still undecided in data.js; do not publish.");
+if (/\{\{/.test(cvHtml + overview)) { console.error("build.mjs: a {{placeholder}} is still in data.js"); process.exit(1); }
 
 const re = /(<!-- BUILD:start -->)[\s\S]*?(<!-- BUILD:end -->)/;
 function inject(file, html, extra) {
@@ -202,3 +208,65 @@ const hash = createHash("sha1").update(dataSrc).digest("hex").slice(0, 8);
 inject("cv.html", cvHtml);
 inject("index.html", overview, (s) => s.replace(/data\.js\?v=[0-9a-f]+/, `data.js?v=${hash}`));
 console.log(`built cv.html (${D.PROJECTS.length} projects, ${D.EXPERIENCE.length} roles) and index.html overview; data.js?v=${hash}`);
+
+/* --pdf: print cv.html to the CV PDF through the DevTools protocol over --remote-debugging-pipe */
+if (process.argv.includes("--pdf")) await printPdf();
+
+async function printPdf() {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const chrome = [process.env.CHROME,
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"
+  ].find((p) => p && existsSync(p));
+  if (!chrome) { console.error("build.mjs: Chrome not found; set CHROME=/path/to/chrome"); process.exit(1); }
+  const profile = mkdtempSync(join(tmpdir(), "portfolio-pdf-"));
+  const proc = spawn(chrome, ["--headless=new", "--remote-debugging-pipe", "--no-first-run", "--no-default-browser-check",
+    "--disable-gpu", "--hide-scrollbars", `--user-data-dir=${profile}`, "about:blank"],
+    { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
+  const toChrome = proc.stdio[3], fromChrome = proc.stdio[4];
+  let nextId = 0, buf = "";
+  const pending = new Map(), listeners = [];
+  fromChrome.on("data", (d) => {
+    buf += d.toString();
+    let i;
+    while ((i = buf.indexOf("\0")) >= 0) {
+      const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
+      if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); }
+      else listeners.forEach((l) => l(m));
+    }
+  });
+  const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+    const msg = { id: ++nextId, method, params }; if (sessionId) msg.sessionId = sessionId;
+    pending.set(msg.id, { resolve, reject }); toChrome.write(JSON.stringify(msg) + "\0");
+  });
+  const timer = setTimeout(() => { console.error("build.mjs: Chrome did not answer in 60 s"); proc.kill(); process.exit(1); }, 60000);
+  try {
+    const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+    const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+    await send("Page.enable", {}, sessionId);
+    const loaded = new Promise((r) => listeners.push((m) => { if (m.method === "Page.loadEventFired" && m.sessionId === sessionId) r(); }));
+    await send("Page.navigate", { url: pathToFileURL(join(here, "cv.html")).href }, sessionId);
+    await loaded;
+    await send("Runtime.evaluate", { expression: `document.title = ${JSON.stringify(D.PDF_TITLE)}; document.fonts ? document.fonts.ready : null`, awaitPromise: true }, sessionId);
+    const mm = 12 / 25.4;
+    const { data } = await send("Page.printToPDF", {
+      paperWidth: 8.27, paperHeight: 11.69, marginTop: mm, marginBottom: mm, marginLeft: mm, marginRight: mm,
+      printBackground: true, displayHeaderFooter: false, preferCSSPageSize: false, scale: 1
+    }, sessionId);
+    const pdf = Buffer.from(data, "base64");
+    const out = join(here, D.CV_PDF);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, pdf);
+    const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
+    console.log(`printed ${D.CV_PDF} (${pages} page${pages === 1 ? "" : "s"}, ${(pdf.length / 1024).toFixed(0)} KB, title "${D.PDF_TITLE}")`);
+    if (pages > 2) { console.error("build.mjs: the CV PDF must fit on 2 pages"); process.exitCode = 1; }
+    const exited = new Promise((r) => proc.on("exit", r));
+    await send("Browser.close");
+    await Promise.race([exited, new Promise((r) => setTimeout(r, 5000))]);
+  } finally {
+    clearTimeout(timer);
+    if (proc.exitCode === null) proc.kill();
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+  }
+}

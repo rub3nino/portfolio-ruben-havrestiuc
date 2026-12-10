@@ -4,10 +4,10 @@
    Sources for every claim: [CV] official CV · [SITO] already on the site · [REPO] public repository.
    Lines marked "DA CONFERMARE" are not published until Ruben confirms them. */
 
-/* Two values Ruben still has to choose. Keep the placeholders until he answers; do not pick a value. */
-var STUDIO_NAME = "{{STUDIO_NAME}}";       /* "Otto Studio" ([CV], otto-studio.it is 404) or "YNot Studio" (site, ynot-studio.it online). Same value on the site, GitHub and the CV PDF. */
-var EMPLOYER_NAME = "{{EMPLOYER_NAME}}";   /* "Baker Tilly" or "an international audit & advisory firm" (NDA). Same value everywhere. */
-var STUDIO_URL = STUDIO_NAME === "YNot Studio" ? "https://www.ynot-studio.it" : ""; /* no link for Otto Studio */
+/* Names used everywhere (site, JSON-LD, README, CV PDF). Decided by Ruben on 10 Dec 2026. */
+var STUDIO_NAME = "YNot Studio";     /* the studio I co-founded in 2023 */
+var EMPLOYER_NAME = "Baker Tilly";   /* current employer, Sep 2026 – present */
+var STUDIO_URL = "https://ynot-studio.it";
 var TOOL = "ConSentinel"; /* [CV] spelling. Repo is still github.com/rub3nino/light-sentinel; the site uses "Cosentinel". */
 
 var NAME = "Ruben Havrestiuc";
@@ -15,7 +15,8 @@ var ROLE = "Software engineer";
 var JOB_TITLE = "Automation & AI Engineer"; /* title chosen by Ruben to describe the role; not a formal title */
 var SUBTITLE = "I build software, run it in production and keep it secure. Backend, infrastructure and security.";
 var FACTS = "Turin, Italy · Italian and Romanian (native) · English B2 · studying Cybersecurity and AI at the University of Milan";
-var CV_PDF = "cv/Ruben_Havrestiuc_CV_EN.pdf"; /* The file is not in the repo yet: Ruben must add it before any push. */
+var CV_PDF = "cv/Ruben_Havrestiuc_CV_EN.pdf"; /* generated from cv.html by `node build.mjs --pdf` */
+var PDF_TITLE = "Ruben Havrestiuc – CV";        /* Title metadata of the PDF */
 
 var EMAIL    = "havrestiucruben@gmail.com";
 var GITHUB   = "https://github.com/rub3nino";
