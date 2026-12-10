@@ -43,6 +43,7 @@
   .nav a.back:hover{color:var(--accent-ink);text-decoration:none;border-color:#cfe3fb}
   .nav a.back .short{display:none}
   @media(max-width:760px){ .nav .navlink.sec{display:none} .nav .brand{font-size:14px} .nav a.navlink{padding:12px 7px} .nav a.back .full{display:none} .nav a.back .short{display:inline} }
+  @media(max-width:560px){ .nav .navlink.ext{display:none} }
   .wrap{max-width:880px;margin:0 auto;padding:0 calc(22px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left))}
   header.hero{padding:48px 0 30px;border-bottom:1px solid var(--line)}
   .hero h1{font-size:clamp(34px,6vw,52px);line-height:1.04;letter-spacing:-.025em;font-weight:700;margin:0}
@@ -153,9 +154,9 @@
       <a class="navlink sec" href="#experience">Experience</a>
       <a class="navlink sec" href="#skills">Skills</a>
       <a class="navlink sec" href="#education">Education</a>
-      <a class="navlink" href="https://github.com/rub3nino" target="_blank" rel="noopener">GitHub</a>
-      <a class="navlink" href="https://www.linkedin.com/in/ruben-havrestiuc-87592626b/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="back" href="index.html"><span class="full">Back to the terminal</span><span class="short" aria-hidden="true">Terminal</span></a>
+      <a class="navlink ext" href="https://github.com/rub3nino" target="_blank" rel="noopener">GitHub</a>
+      <a class="navlink ext" href="https://www.linkedin.com/in/ruben-havrestiuc-87592626b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="back" href="index.html" aria-label="Back to the terminal"><span class="full" aria-hidden="true">Back to the terminal</span><span class="short" aria-hidden="true">Terminal</span></a>
     </div>
   </nav>
 
