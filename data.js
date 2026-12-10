@@ -99,6 +99,7 @@ var AI_WAYS = [
 ];
 
 var NOTES = [
+  ["Anonymising financial documents for consulting work","Going into production at Baker Tilly in February 2027 · write-up coming soon"],
   ["Anonymising Italian legal documents: what off-the-shelf tools miss","coming soon"]
 ];
 
@@ -129,7 +130,7 @@ var SKILLS = {
   "Security & Privacy":["GDPR","encryption / KMS","OWASP","penetration testing","IT audit","PentAGI with local models","Wazuh"],
   "Infrastructure":["self-built physical servers","on-prem server rebuild (Baker Tilly)","Linux","SSH","server and network hardening","VLAN segmentation"],
   "AI":["Claude","Cursor","local open-weight models (Ollama, Qwen)","RAG and tool calling","self-hosted multi-agent setup (Claude API, SSH)","voice agents (ElevenLabs)"],
-  "Software":["TypeScript","Rust","Node.js","React","Next.js","Angular","SQLite","REST APIs","AWS S3"]
+  "Stack":["TypeScript","Rust","Node.js","React","Next.js","Angular","SQLite","REST APIs","AWS S3"]
 };
 
 var LANGUAGES = "Italian, Romanian (native) · English (B2, Cambridge FCE)";
