@@ -14,6 +14,8 @@
 <meta property="og:image" content="https://rub3nino.github.io/portfolio-ruben-havrestiuc/og.png">
 <meta property="og:image:alt" content="Ruben Havrestiuc, Software and Data Engineer: data pipelines, vector search, privacy-first AI">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rub3nino.github.io/portfolio-ruben-havrestiuc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M9 11l5 5-5 5M17 21h6' stroke='%2330d158' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#f5f5f7;--win:#ffffff;--bar:#ececef;--ink:#1d1d1f;--muted:#6e6e73;--faint:#6e6e73;
@@ -125,12 +127,12 @@
         <a class="chip" href="cv.html">cv</a>
       </div>
     </div>
-    <div class="screen" id="screen" tabindex="0"></div>
+    <div class="screen" id="screen" tabindex="0" role="log" aria-live="polite" aria-label="Terminal output"></div>
   </main>
 
   <div class="foot">Built with HTML, CSS & JS · zero dependencies · <a class="link" href="cv.html">CV version</a></div>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 (function(){
   "use strict";
@@ -192,17 +194,17 @@
       + '<div class="grid">'
       +   kv("Location","Turin · studies in Milan")
       +   kv("Now","Developer @ Baker Tilly · co-founder Otto Studio")
-      +   kv("Agents","my own, on a physical server, talking to each other")
+      +   kv("Servers","my own · Baker Tilly's, rebuilt · one for my agents")
       +   kv("Building","Legal Document Pipeline (in progress)")
       +   kv("Data","Python · SQL · PostgreSQL · pgvector · ETL")
       +   kv("Code","TypeScript · Rust · Node.js · React")
-      +   kv("Ops","Docker · Wazuh · Grafana · Loki")
-      +   kv("Security","IT audit · penetration testing · GDPR")
+      +   kv("Ops","Docker · Linux · Wazuh · Grafana · Loki")
+      +   kv("Security","IT audit · pentesting with local models · GDPR")
       +   kv("Award","2nd place, Cursor × Sandbox Hackathon Stuttgart")
       + '</div>'
       + '<div class="row muted" style="margin-top:12px">'+esc(ME.tagline)+'</div>'
       + '<div class="row faint" style="margin-top:12px">Type <span class="accent b">help</span> to see the commands, or click a shortcut:</div>'
-      + quickRow(["projects","ai","experience","skills","contact","cv"]);
+      + quickRow(["projects","infra","ai","experience","skills","contact","cv"]);
     out(h);
   }
   function kv(k,v){ return '<div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div>'; }
@@ -212,7 +214,7 @@
     var rows = [
       ["help","Show this list"],["about","Who I am"],
       ["projects","All projects (with links and stack)"],["open &lt;name&gt;","Open a project (e.g. open quadra)"],
-      ["skills","Technical skills"],["experience","Experience"],["hackathons","Hackathons and awards"],
+      ["infra","Servers and labs I run"],["skills","Technical skills"],["experience","Experience"],["hackathons","Hackathons and awards"],
       ["ai","How I use AI"],["notes","Short articles"],["contact","Get in touch"],
       ["cv","Open the CV (Apple-style, for HR)"],["github / linkedin","Open the profiles"],
       ["ls","List the projects"],["clear","Clear the terminal"]
@@ -227,7 +229,7 @@
     out(''
       + '<div class="row"><span class="b">'+esc(ME.name)+'</span> — '+esc(ME.role)+'</div>'
       + '<div class="row" style="margin-top:8px">'+esc(ME.tagline)+'</div>'
-      + '<div class="row muted" style="margin-top:8px">I run what I build: architecture, code, server, monitoring and security. At Baker Tilly I built QuadraJet and a private AI server; with Otto Studio I build for SMEs; in parallel I do IT audit and penetration testing. Studying Cybersecurity and AI at the University of Milan.</div>'
+      + '<div class="row muted" style="margin-top:8px">I run what I build: architecture, code, the server it runs on, monitoring and security. I built my own server, then rebuilt Baker Tilly\'s, which now runs several of the firm\'s projects, QuadraJet included. With Otto Studio I build for SMEs; in parallel I do IT audit and penetration testing. Studying Cybersecurity and AI at the University of Milan.</div>'
       + '<div class="row muted" style="margin-top:8px">'+esc(LANGUAGES)+'</div>'
       + quickRow(["projects","experience","skills","contact"]));
   }
@@ -292,7 +294,7 @@
   var COMMANDS = {
     help: renderHelp, about: renderAbout, whoami: renderAbout,
     projects: renderProjects, work: renderProjects,
-    skills: renderSkills, experience: renderExperience, hackathons: renderHackathons, awards: renderHackathons, ai: function(){ renderList("AI, the way I use it", AI_WAYS); }, notes: function(){ renderList("Notes", NOTES); }, contact: renderContact, ls: renderLs,
+    skills: renderSkills, experience: renderExperience, hackathons: renderHackathons, awards: renderHackathons, ai: function(){ renderList("AI, the way I use it", AI_WAYS); }, infra: function(){ renderList("Infrastructure I run", INFRA); }, servers: function(){ renderList("Infrastructure I run", INFRA); }, notes: function(){ renderList("Notes", NOTES); }, contact: renderContact, ls: renderLs,
     open: function(arg){ if(!arg){ out(line('<span class="pink">open:</span> specify a project, e.g. <span class="accent">open frames</span>')); } else { renderOpen(arg); } },
     cv: function(){ out(line('Opening the CV…')); setTimeout(function(){ location.href="cv.html"; },250); },
     github: function(){ out(line('Opening GitHub…')); window.open(GITHUB,"_blank","noopener"); },
