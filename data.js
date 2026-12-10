@@ -5,6 +5,7 @@ var SUBTITLE = "I turn sensitive documents into data you can trust, with GDPR bu
 var CV_PDF = "cv/Ruben_Havrestiuc_CV_EN.pdf";
 
 var HIGHLIGHTS = [
+  "My own AI agents running on a physical server, talking to each other",
   "2nd place at the Cursor × Sandbox Founders Hackathon, Stuttgart (Nonnina)",
   "QuadraJet, my audit tool, in production at Baker Tilly",
   "ConSentinel, my open-source security tool, live and used by SMEs"
@@ -91,6 +92,7 @@ var PROJECTS = [
 ];
 
 var AI_WAYS = [
+  ["I set up my own AI agents","Some of them live on a physical server of mine, running on the Claude API. They talk to each other and have SSH access, so they can work and try things out on separate instances."],
   ["The data decides where the model runs","Sensitive documents stay on local models (Ollama) on servers I set up. Nothing leaves the building."],
   ["The model proposes, code decides","Where a mistake costs money, deterministic code validates and a person signs."],
   ["Sometimes the right interface is a voice","In Nonnina an older person presses one button and talks. No menus, no apps."],
@@ -125,7 +127,7 @@ var HACKATHONS = [
 var SKILLS = {
   "Data & Pipelines":["Python","SQL","PostgreSQL","pgvector / vector databases","ETL","Docker","monitoring (Wazuh, Grafana, Loki)","BigQuery (learning)","dbt (learning)","OCR (learning)"],
   "Security & Privacy":["GDPR","encryption / KMS","OWASP","penetration testing","IT audit","server and network hardening","VLAN segmentation"],
-  "AI":["Claude","Cursor","local models (Ollama)","voice agents (ElevenLabs)","RAG and tool calling"],
+  "AI":["Claude","Cursor","local models (Ollama)","self-hosted multi-agent setup (Claude API, SSH)","voice agents (ElevenLabs)","RAG and tool calling"],
   "Software":["TypeScript","Rust","Node.js","React","Next.js","Angular","SQLite","REST APIs","AWS S3"]
 };
 

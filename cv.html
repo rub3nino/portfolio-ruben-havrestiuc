@@ -99,16 +99,6 @@
   .proj .tag{white-space:normal}
   .sub{font-size:14px;margin:30px 0 14px;color:var(--ink)}
   .lines p{margin:0 0 12px;font-size:15px;color:var(--muted)} .lines b{color:var(--ink)}
-  .lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 14px;padding:0;list-style:none}
-  .flow li{border:1px solid var(--line);border-radius:8px;padding:4px 10px}
-  .flow li.on{border-color:var(--accent-ink);color:var(--accent-ink);background:#f0f6ff}
-  .lab label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-  .lab textarea{width:100%;min-height:96px;resize:vertical;font:13.5px/1.6 var(--mono);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
-  .out{font:13.5px/2 var(--mono);margin:12px 0 8px;padding:12px;border-radius:10px;background:#f6f7f9;white-space:pre-wrap;word-break:break-word}
-  mark.pii{background:#1d1d1f;color:#fff;border-radius:5px;padding:2px 7px;font-size:11px;letter-spacing:.04em}
-  mark.pii.bad{background:#8a4b00}
-  .hint{font-size:13px;color:var(--muted);margin:0}
   footer{padding:36px 0 0;color:var(--faint);font-size:13px;text-align:center}
   @media (hover: none){
     a:hover{text-decoration:none}
@@ -157,18 +147,6 @@
       <p class="kicker">Profile</p>
       <p class="lead">I build systems that turn <b>sensitive documents into reliable data</b>, and I run them in production end to end: architecture, code, server, monitoring and security. At Baker Tilly that means <b>QuadraJet</b>, which reads full general ledgers with models that never leave the building. In Frames of Me it means face embeddings with consent and retention built in.</p>
       <ul class="hl" id="highlights"></ul>
-    </section>
-
-    <section id="lab-section">
-      <p class="kicker">Try it: privacy before search</p>
-      <div class="lab">
-        <ol class="flow" aria-label="Pipeline stages"><li>OCR</li><li>Extract</li><li class="on" aria-current="step">Anonymise</li><li>Tag</li><li>Embed</li></ol>
-        <label for="pii-in">Edit this made-up sentence and watch the personal data disappear</label>
-        <textarea id="pii-in" spellcheck="false"></textarea>
-        <div class="out" id="pii-out"></div>
-        <p class="hint" id="pii-count" aria-live="polite"></p>
-        <p class="hint">Runs in your browser, nothing is sent. A toy with patterns and check digits: “Mario Rossi” is still there, and that is the hard part.</p>
-      </div>
     </section>
 
     <section id="projects">
@@ -245,8 +223,7 @@
     </footer>
   </div>
 
-<script src="data.js"></script>
-<script src="redact.js"></script>
+<script src="data.js?v=3"></script>
 <script>
   var P = {
     search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
@@ -300,13 +277,6 @@
   put("notes-list",NOTES,function(n){return '<p><b>'+esc(n[0])+'</b> · '+esc(n[1])+'</p>';});
   put("exp-list",EXPERIENCE,function(e){return '<div class="exp"><div class="when">'+esc(e.when)+'</div><div><div class="org">'+esc(e.org)+'</div><div class="pos">'+esc(e.role)+'</div><ul>'+e.bullets.map(function(b){return '<li>'+esc(b)+'</li>';}).join("")+'</ul></div></div>';});
   put("skills-grid",Object.keys(SKILLS),function(g){return '<p><b>'+esc(g)+':</b> '+esc(SKILLS[g].join(" · "))+'</p>';});
-  var piiIn=document.getElementById("pii-in");
-  function runLab(){
-    var r=redact(piiIn.value);
-    document.getElementById("pii-out").innerHTML=r.html;
-    document.getElementById("pii-count").textContent=r.count+(r.count===1?" item":" items")+" masked.";
-  }
-  piiIn.value=SAMPLE; piiIn.addEventListener("input",runLab); runLab();
 </script>
 </body>
 </html>

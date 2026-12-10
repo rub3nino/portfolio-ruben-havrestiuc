@@ -32,8 +32,6 @@
     color:var(--ink);min-height:100%;display:flex;flex-direction:column;align-items:center;
     padding:calc(28px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  mark.pii{background:var(--ink);color:#fff;border-radius:5px;padding:1px 6px;font-size:11px}
-  mark.pii.bad{background:#8a4b00}
   .ic{width:1.05em;height:1.05em;vertical-align:-0.16em;flex:none}
   .hr-strip{
     width:100%;max-width:900px;display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:11px 18px;
@@ -132,8 +130,7 @@
 
   <div class="foot">Built with HTML, CSS & JS · zero dependencies · <a class="link" href="cv.html">CV version</a></div>
 
-<script src="data.js"></script>
-<script src="redact.js"></script>
+<script src="data.js?v=3"></script>
 <script>
 (function(){
   "use strict";
@@ -195,6 +192,7 @@
       + '<div class="grid">'
       +   kv("Location","Turin · studies in Milan")
       +   kv("Now","Developer @ Baker Tilly · co-founder Otto Studio")
+      +   kv("Agents","my own, on a physical server, talking to each other")
       +   kv("Building","Legal Document Pipeline (in progress)")
       +   kv("Data","Python · SQL · PostgreSQL · pgvector · ETL")
       +   kv("Code","TypeScript · Rust · Node.js · React")
@@ -204,7 +202,7 @@
       + '</div>'
       + '<div class="row muted" style="margin-top:12px">'+esc(ME.tagline)+'</div>'
       + '<div class="row faint" style="margin-top:12px">Type <span class="accent b">help</span> to see the commands, or click a shortcut:</div>'
-      + quickRow(["projects","redact","ai","experience","skills","contact","cv"]);
+      + quickRow(["projects","ai","experience","skills","contact","cv"]);
     out(h);
   }
   function kv(k,v){ return '<div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div>'; }
@@ -215,7 +213,7 @@
       ["help","Show this list"],["about","Who I am"],
       ["projects","All projects (with links and stack)"],["open &lt;name&gt;","Open a project (e.g. open quadra)"],
       ["skills","Technical skills"],["experience","Experience"],["hackathons","Hackathons and awards"],
-      ["redact &lt;text&gt;","Anonymise Italian personal data (demo)"],["ai","How I use AI"],["notes","Short articles"],["contact","Get in touch"],
+      ["ai","How I use AI"],["notes","Short articles"],["contact","Get in touch"],
       ["cv","Open the CV (Apple-style, for HR)"],["github / linkedin","Open the profiles"],
       ["ls","List the projects"],["clear","Clear the terminal"]
     ];
@@ -278,11 +276,6 @@
     HACKATHONS.forEach(function(x){ h += '<div class="row" style="margin-bottom:8px"><span class="b">'+esc(x[0])+'</span><br><span class="muted">'+esc(x[1])+'</span></div>'; });
     out(h);
   }
-  function renderRedact(arg, raw){
-    var r = redact(raw || SAMPLE);
-    out((raw ? '' : '<div class="row faint">made-up sample · try: redact followed by your own text</div>')
-      + '<div class="row">'+r.html+'</div><div class="row faint">'+r.count+' masked in your browser, nothing sent. Names are not detected: that is the hard part.</div>');
-  }
   function renderList(title, list){
     out('<div class="row b" style="margin-bottom:8px">'+title+'</div>'+list.map(function(x){ return '<div class="row" style="margin-bottom:8px"><span class="b">'+esc(x[0])+'</span><br><span class="muted">'+esc(x[1])+'</span></div>'; }).join(""));
   }
@@ -299,7 +292,7 @@
   var COMMANDS = {
     help: renderHelp, about: renderAbout, whoami: renderAbout,
     projects: renderProjects, work: renderProjects,
-    skills: renderSkills, experience: renderExperience, hackathons: renderHackathons, awards: renderHackathons, redact: renderRedact, ai: function(){ renderList("AI, the way I use it", AI_WAYS); }, notes: function(){ renderList("Notes", NOTES); }, contact: renderContact, ls: renderLs,
+    skills: renderSkills, experience: renderExperience, hackathons: renderHackathons, awards: renderHackathons, ai: function(){ renderList("AI, the way I use it", AI_WAYS); }, notes: function(){ renderList("Notes", NOTES); }, contact: renderContact, ls: renderLs,
     open: function(arg){ if(!arg){ out(line('<span class="pink">open:</span> specify a project, e.g. <span class="accent">open frames</span>')); } else { renderOpen(arg); } },
     cv: function(){ out(line('Opening the CV…')); setTimeout(function(){ location.href="cv.html"; },250); },
     github: function(){ out(line('Opening GitHub…')); window.open(GITHUB,"_blank","noopener"); },
