@@ -1,10 +1,7 @@
-# Ruben Havrestiuc — Portfolio
+# Portfolio — Ruben Havrestiuc
 
-Interactive terminal portfolio + Apple-style CV. Static site, zero dependencies (HTML, CSS & JS).
+Static portfolio: HTML, CSS and JavaScript, no dependencies. `index.html` is the readable home page, `terminal.html` the interactive terminal version.
 
-- **Terminal:** [`index.html`](index.html) — type commands to explore the projects.
-- **CV:** [`cv.html`](cv.html) — clean, Apple-style curriculum for recruiters.
-- **Content:** edit [`data.js`](data.js) — both pages read it.
-- **CV PDF:** add it as `cv/Ruben_Havrestiuc_CV_EN.pdf`.
+**Update:** edit `data.js`, run `node build.mjs` (Node ≥ 18, nothing to install), commit the result. The CV PDF goes in `cv/Ruben_Havrestiuc_CV_EN.pdf`.
 
-**Live:** https://rub3nino.github.io/portfolio-ruben-havrestiuc
+**Live:** https://rub3nino.github.io/portfolio-ruben-havrestiuc/ · Licence: [MIT](LICENSE)
