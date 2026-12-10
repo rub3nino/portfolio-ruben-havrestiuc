@@ -10,6 +10,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          # The CV PDF is excluded until it is added to cv/.
-          args: --no-progress --exclude linkedin.com --exclude "^mailto:" --exclude "Ruben_Havrestiuc_CV_EN\.pdf" index.html cv.html data.js
+          args: --no-progress --exclude linkedin.com --exclude "^mailto:" index.html cv.html data.js
           fail: true
