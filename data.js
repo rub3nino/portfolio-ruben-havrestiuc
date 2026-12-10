@@ -9,7 +9,7 @@ var HIGHLIGHTS = [
   "QuadraJet, my audit tool, in production at Baker Tilly: work that took a full day now takes 15 minutes",
   "My own servers, including one where my AI agents work with free rein on isolated instances",
   "2nd place at the Cursor × Sandbox Founders Hackathon, Stuttgart (Nonnina)",
-  "ConSentinel, my open-source security tool, live and used by SMEs"
+  "CoSentinel, my open-source security tool, live and used by SMEs"
 ];
 
 /* featured: problem → architecture → my role → result/status → repo */
@@ -31,7 +31,7 @@ var PROJECTS = [
     stack:["Node.js","Zen rules (JDM)","Angular"],
     role:"Rule memory, decision engine and interface.",
     status:"Working prototype on synthetic insurance-claim data, MIT licence.",
-    links:[["https://github.com/rub3nino/KVA-HACKATHON","repository"]]
+    links:[["https://github.com/rub3nino/decision-brain","repository"]]
   },
   {
     key:"quadra", featured:true, icon:"search", name:"QuadraJet", tag:"private, under NDA",
@@ -43,13 +43,13 @@ var PROJECTS = [
     links:[["https://quadra.co-sentinel.com","quadra.co-sentinel.com"]], repo:"private, under NDA"
   },
   {
-    key:"consentinel", featured:true, icon:"shield", name:"ConSentinel", tag:"open-source · used by SMEs",
+    key:"consentinel", featured:true, icon:"shield", name:"CoSentinel", tag:"open-source · used by SMEs",
     problem:"Nine security scanners give nine separate reports, and small companies cannot tell what matters.",
     desc:"Runs on your laptop, connects over SSH to machines you own and merges the results into one prioritised verdict in a local SQLite file. Allowlist, intensity levels, active tests only behind explicit --confirm.",
     stack:["Python","SQLite","SSH","Nmap · Nuclei · ZAP"],
     role:"Author.",
     status:"Live and used by SMEs.",
-    links:[["https://rub3nino.github.io/Cosentinel-site/","website"],["https://github.com/rub3nino/light-sentinel","repository"]]
+    links:[["https://rub3nino.github.io/Cosentinel-site/","website"],["https://github.com/rub3nino/CoSentinel","repository"]]
   },
   {
     key:"nonnina", icon:"phone", name:"Nonnina", tag:"2nd place · Stuttgart",
