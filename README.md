@@ -4,5 +4,6 @@ Interactive terminal portfolio + Apple-style CV. Static site, zero dependencies 
 
 - **Terminal:** [`index.html`](index.html) — type commands to explore the projects.
 - **CV:** [`cv.html`](cv.html) — clean, Apple-style curriculum for recruiters.
+- **Content:** edit [`data.js`](data.js) — both pages read it.
 
 **Live:** https://rub3nino.github.io/portfolio-ruben-havrestiuc

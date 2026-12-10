@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#f5f5f7">
 <meta name="color-scheme" content="light">
-<title>Ruben Havrestiuc — Full-Stack Engineer</title>
-<meta name="description" content="Portfolio of Ruben Havrestiuc, Full-Stack Engineer · AI Automation & Security. An interactive terminal to explore the projects: QuadraJet, Tiivo, ConSentinel, BizzyQuadrigis, Frames of Me, SteelYes, Ebenezer.">
+<title>Ruben Havrestiuc — Full-Stack Engineer · AI & Security</title>
+<meta name="description" content="Portfolio of Ruben Havrestiuc, Full-Stack Engineer · AI Automation & Security. An interactive terminal to explore the projects: QuadraJet, Cosentinel, Nonnina, Tiivo, Frames of Me, Tabăra Restart and more.">
 <style>
   :root{
     --bg:#f5f5f7;--win:#ffffff;--bar:#ececef;--ink:#1d1d1f;--muted:#6e6e73;--faint:#8e8e93;
@@ -122,6 +122,7 @@
 
   <div class="foot">Built with HTML, CSS & JS · zero dependencies · <a class="link" href="cv.html">CV version</a></div>
 
+<script src="data.js"></script>
 <script>
 (function(){
   "use strict";
@@ -139,6 +140,7 @@
     phone:'<path d="M6.5 3.7l2 .3c.6.1 1.1.5 1.2 1.1l.5 2.1c.1.5-.1 1.1-.6 1.4L8 10a12 12 0 0 0 6 6l1.4-1.6c.3-.4.9-.6 1.4-.5l2.1.5c.6.1 1 .6 1.1 1.2l.3 2c.1.9-.6 1.8-1.6 1.8A15.5 15.5 0 0 1 4.7 5.3c0-1 .8-1.7 1.8-1.6z"/>',
     pin:'<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
     terminal:'<rect x="3" y="4" width="18" height="16" rx="2.4"/><path d="M7 9l3 3-3 3"/><path d="M13 15h4"/>',
+    tent:'<path d="M3 20L12 4l9 16z"/><path d="M12 13l-4 7M12 13l4 7"/>',
     link:'<path d="M7 17L17 7"/><path d="M8 7h9v9"/>'
   };
   var BRAND = {
@@ -159,70 +161,9 @@
 
   var ME = {
     name:"Ruben Havrestiuc",
-    role:"Full-Stack Engineer · AI Automation & Security",
-    tagline:"I take a business requirement, turn it into a concrete product, ship it and keep it running in production. Co-founder of a B2B SaaS (Tiivo) and of a software house (Otto Studio)."
+    role:ROLE,
+    tagline:"I take a business requirement, turn it into a concrete product, ship it and keep it running in production. Co-founder of a B2B SaaS (Tiivo) and of a software house (YNot Studio), with hands-on IT audit and penetration testing."
   };
-
-  var PROJECTS = [
-    {
-      key:"quadra", icon:"search", name:"QuadraJet", tag:"Baker Tilly · in production",
-      desc:"Fraud-analysis system for financial auditing: reads accounting entries and surfaces signals of possible fraud to support auditors. Owned end to end — AI-assisted development, the company server it runs on, and three-level security (network, servers, workstations). ~150 users across 30 Italian offices.",
-      stack:["React","Node.js","FastAPI","Ollama (local LLM)","PostgreSQL","Docker"],
-      link:"https://quadra.co-sentinel.com", linkLabel:"quadra.co-sentinel.com", linkNote:"under a confidentiality agreement"
-    },
-    {
-      key:"cosentinel", icon:"shield", name:"Cosentinel", tag:"Security · open-source",
-      desc:"Open-source security tool that orchestrates nine scanners (Nmap, Nuclei, Lynis, OWASP ZAP, sqlmap…) into one prioritised verdict: an open port, a weak config and a known CVE become a single named risk. Runs on your laptop, connects over SSH to machines you own and keeps everything in a local SQLite file — nothing always-on, nothing exposed. Safe by construction: allowlist, intensity levels, and active profiles only behind explicit --confirm gates.",
-      stack:["Python","SQLite","SSH","Nmap · Nuclei · ZAP","Open-source"],
-      link:"https://rub3nino.github.io/Cosentinel-site/", linkLabel:"rub3nino.github.io/Cosentinel-site"
-    },
-    {
-      key:"tiivo", icon:"doc", name:"Tiivo", tag:"B2B SaaS · co-founder",
-      desc:"SaaS that tracks how a recipient interacts with a sales quote, so sellers see how clients engage with offers. Architecture and development mine; data encrypted with Google Cloud KMS; GDPR by design for professionals bound by confidentiality.",
-      stack:["Angular","NestJS","PostgreSQL","Redis · BullMQ","Google Cloud KMS","Docker"],
-      link:"https://tiivo.it", linkLabel:"tiivo.it"
-    },
-    {
-      key:"bizzy", icon:"users", name:"BizzyQuadrigis", tag:"Recruitment CRM · lead dev",
-      desc:"Turned a recruitment agency's process into a complete system: public website plus an internal CRM across the whole pipeline, from candidates to client invoicing. Automated the team's workflows: −40% manual operating time and about €700/month saved on SaaS. Candidate data handled under GDPR.",
-      stack:["React","Node.js","Fastify","PostgreSQL","Chart.js"],
-      link:"https://www.bizzyquadrigis.com", linkLabel:"bizzyquadrigis.com"
-    },
-    {
-      key:"frames", icon:"camera", name:"Frames of Me", tag:"Event tech · privacy-first",
-      desc:"Event photo gallery: organisers and attendees upload photos and everyone finds their own starting from a selfie, with facial recognition. Privacy-first: the selfie is never stored, only the vector remains.",
-      stack:["Angular","NestJS","FastAPI","InsightFace (ArcFace)","HNSW","Docker"],
-      link:"https://framesofme.com", linkLabel:"framesofme.com"
-    },
-    {
-      key:"steelyes", icon:"cube", name:"SteelYes", tag:"UK client · via Otto Studio",
-      desc:"For a UK client: a real-time 3D product configurator with an admin panel, on a headless architecture with AWS S3. Plus automation and security hardening of the client's business processes.",
-      stack:["Next.js","React","Three.js (3D)","Supabase","AWS S3"],
-      link:"https://www.steelyes.co.uk/configurator", linkLabel:"steelyes.co.uk/configurator"
-    },
-    {
-      key:"ebenezer", icon:"music", name:"Ebenezer — DaCor & Orchestra", tag:"Non-profit · lead dev (team of 5)",
-      desc:"Web apps for a non-profit, serving musicians. DaCor: a tool for choir directors that improves score PDFs and manages repertoire. Orchestra: helps musicians study and organise from home.",
-      stack:["React","FastAPI","PyMuPDF","Astro","NestJS","Docker"],
-      link:null
-    }
-  ];
-
-  var SKILLS = {
-    "Languages & stack":["TypeScript","Node.js","React","Next.js","Angular","PostgreSQL","REST / headless"],
-    "AI & agents":["Claude","Cursor","Local models (Ollama)","Multi-agent (PentAGI)","DataSnipper agents"],
-    "Deployment & infra":["Self-built home server","Company server (QuadraJet)","Docker","AWS S3","Google Cloud KMS"],
-    "Security & compliance":["OWASP","Vulnerability assessment","Server/network hardening","Automated pentesting","GDPR · encryption"]
-  };
-
-  var EXPERIENCE = [
-    {role:"Employee", org:"Baker Tilly Revisa S.p.A.", when:"Sep 2026 – present",
-     bullets:["My role: automate everything repetitive at the firm, so auditors can focus where human judgement is genuinely needed."]},
-    {role:"Co-founder & Lead Full-Stack Developer", org:"Otto Studio", when:"Turin · 2023 – present",
-     bullets:["Software house specialising in AI automation and custom software: I follow the whole lifecycle, from requirements and architecture to production deployment.","Application security in every project (OWASP, DNS/email security, security headers) and GDPR-compliant handling of sensitive data."]},
-    {role:"Co-founder & Lead Developer", org:"Tiivo", when:"Turin · 2025 – present",
-     bullets:["B2B SaaS for sales quotes: architecture, development, encryption with Google Cloud KMS and GDPR by design."]}
-  ];
 
   var screen = document.getElementById("screen");
   var history = [], hIdx = -1, inputEl = null;
@@ -242,16 +183,18 @@
       + '</div></div>'
       + '<div class="grid">'
       +   kv("Location","Turin · studies in Milan")
-      +   kv("Role","Co-founder Tiivo · dev @ Baker Tilly")
+      +   kv("Role","Dev @ Baker Tilly · co-founder YNot Studio & Tiivo")
+      +   kv("Security","IT audit · penetration testing")
+      +   kv("Award","2nd place, Cursor × Sandbox Hackathon Stuttgart")
       +   kv("Studies","Cybersecurity & AI — University of Milan")
-      +   kv("Stack","TypeScript · Node · React · Next · PostgreSQL")
+      +   kv("Stack","TypeScript · Python · Node · React · PostgreSQL")
       +   kv("AI","Claude · Cursor · local models")
       +   kv("Infra","self-built home server + company server")
-      +   kv("In production","QuadraJet · Tiivo · BizzyQuadrigis")
+      +   kv("Live","QuadraJet · Cosentinel · Nonnina · Tiivo")
       + '</div>'
       + '<div class="row muted" style="margin-top:12px">'+esc(ME.tagline)+'</div>'
       + '<div class="row faint" style="margin-top:12px">Type <span class="accent b">help</span> to see the commands, or click a shortcut:</div>'
-      + quickRow(["projects","about","skills","contact","cv"]);
+      + quickRow(["projects","experience","hackathons","skills","contact","cv"]);
     out(h);
   }
   function kv(k,v){ return '<div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div>'; }
@@ -261,7 +204,7 @@
     var rows = [
       ["help","Show this list"],["about","Who I am"],
       ["projects","All projects (with links and stack)"],["open &lt;name&gt;","Open a project (e.g. open quadra)"],
-      ["skills","Technical skills"],["experience","Experience"],["contact","Get in touch"],
+      ["skills","Technical skills"],["experience","Experience"],["hackathons","Hackathons and awards"],["contact","Get in touch"],
       ["cv","Open the CV (Apple-style, for HR)"],["github / linkedin","Open the profiles"],
       ["ls","List the projects"],["clear","Clear the terminal"]
     ];
@@ -275,16 +218,16 @@
     out(''
       + '<div class="row"><span class="b">'+esc(ME.name)+'</span> — '+esc(ME.role)+'</div>'
       + '<div class="row" style="margin-top:8px">'+esc(ME.tagline)+'</div>'
-      + '<div class="row muted" style="margin-top:8px">I work directly with clients: I co-founded Otto Studio (a software house for AI automation and custom software) and I am lead developer of a B2B SaaS. I built QuadraJet end to end — a fraud-analysis system used by ~150 people across 30 offices — including the company server it runs on and its three-level security. I also run a self-built home server that hosts my main projects.</div>'
+      + '<div class="row muted" style="margin-top:8px">I work directly with clients: I co-founded YNot Studio (a software house for SMEs and startups) and Tiivo (a B2B SaaS). At Baker Tilly I built QuadraJet end to end — an audit tool used by ~150 people across 30 offices — plus the server it runs on and a private AI server for the office. In parallel I do IT audit and penetration testing.</div>'
       + '<div class="row muted" style="margin-top:8px">Hands-on with AI — Claude, Cursor and local models (Ollama, multi-agent tooling) — alongside TypeScript/Node.js, PostgreSQL and REST APIs. Security and GDPR as defaults, not afterthoughts. Native Italian and Romanian, English B2. Studying Cybersecurity and AI at the University of Milan.</div>'
       + quickRow(["projects","experience","skills","contact"]));
   }
 
   function cardHTML(p){
     var stack = p.stack.map(function(s){ return '<span class="st">'+esc(s)+'</span>'; }).join("");
-    var linkHTML = p.link
-      ? '<div class="plink"><a class="link" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkLabel)+' '+ic("link")+'</a>'+(p.linkNote?' <span class="faint">· '+esc(p.linkNote)+'</span>':'')+'</div>'
-      : '<div class="plink faint">— private project / no public link</div>';
+    var linkHTML = p.links.length
+      ? '<div class="plink">'+p.links.map(function(l){ return '<a class="link" href="'+esc(l[0])+'" target="_blank" rel="noopener">'+esc(l[1])+' '+ic("link")+'</a>'; }).join(" · ")+(p.note?' <span class="faint">· '+esc(p.note)+'</span>':'')+'</div>'
+      : '';
     return '<div class="card"><div class="h"><span class="pic">'+ic(p.icon)+'</span><span class="pname">'+esc(p.name)+'</span><span class="tag">'+esc(p.tag)+'</span></div><div class="pdesc">'+esc(p.desc)+'</div><div class="stack">'+stack+'</div>'+linkHTML+'</div>';
   }
   function renderProjects(){
@@ -318,6 +261,11 @@
     });
     out(h+'<div class="row faint">Full detail, education and certifications in the <a class="link" href="cv.html">CV →</a></div>');
   }
+  function renderHackathons(){
+    var h = '<div class="row b" style="margin-bottom:8px">Hackathons &amp; awards</div>';
+    HACKATHONS.forEach(function(x){ h += '<div class="row" style="margin-bottom:8px"><span class="b">'+esc(x[0])+'</span><br><span class="muted">'+esc(x[1])+'</span></div>'; });
+    out(h);
+  }
   function renderContact(){
     out(''
       + '<div class="cmds">'
@@ -332,7 +280,7 @@
   var COMMANDS = {
     help: renderHelp, about: renderAbout, whoami: renderAbout,
     projects: renderProjects, work: renderProjects,
-    skills: renderSkills, experience: renderExperience, contact: renderContact, ls: renderLs,
+    skills: renderSkills, experience: renderExperience, hackathons: renderHackathons, awards: renderHackathons, contact: renderContact, ls: renderLs,
     open: function(arg){ if(!arg){ out(line('<span class="pink">open:</span> specify a project, e.g. <span class="accent">open tiivo</span>')); } else { renderOpen(arg); } },
     cv: function(){ out(line('Opening the CV…')); setTimeout(function(){ location.href="cv.html"; },250); },
     github: function(){ out(line('Opening GitHub…')); window.open(GITHUB,"_blank","noopener"); },
@@ -342,7 +290,7 @@
     echo: function(arg){ out(line(esc(arg||""))); },
     pwd: function(){ out(line('<span class="muted">/home/ruben/portfolio</span>')); }
   };
-  var CMD_NAMES = Object.keys(COMMANDS).concat(["quadra","cosentinel","tiivo","bizzy","frames","steelyes","ebenezer"]);
+  var CMD_NAMES = Object.keys(COMMANDS).concat(PROJECTS.map(function(p){ return p.key; }));
 
   function run(raw){
     var cmd = raw.trim();
